@@ -2,15 +2,16 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dashboard Gatsu - Piutang, BPKB Cash &amp; STNK</title>
 <style>
   :root { --bg:#F5F6F8; --bar:#FFFFFF; --surface:#FFFFFF; --surface-2:#FAFBFC; --ink:#1B2430; --muted:#667085; --line:#E4E7EC; --accent:#2563eb; --accent-soft:#eaf1ff; --err:#7A1815;
     --grad:linear-gradient(120deg,#FCF4F1 0%,#F6F2F8 50%,#F1F4FB 100%);
     box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
-  
-  
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#14171C; --bar:#1C2027; --surface:#1C2027; --surface-2:#20242C; --ink:#E7E9EC; --muted:#9AA3B2; --line:#2B303A; --accent:#7aa2ff; --accent-soft:#1d2840; --err:#f08a84; --grad:linear-gradient(120deg,#1C1E27 0%,#1E2029 55%,#1A2230 100%); }
+  }
+  :root[data-theme="dark"] { --bg:#14171C; --bar:#1C2027; --surface:#1C2027; --surface-2:#20242C; --ink:#E7E9EC; --muted:#9AA3B2; --line:#2B303A; --accent:#7aa2ff; --accent-soft:#1d2840; --err:#f08a84; --grad:linear-gradient(120deg,#1C1E27 0%,#1E2029 55%,#1A2230 100%); }
   *, *::before, *::after { box-sizing:border-box; }
   html, body { height:100%; margin:0; }
   body { display:flex; flex-direction:column; background:var(--bg); color:var(--ink);
@@ -55,17 +56,6 @@
 #lockName:focus,#pwInput:focus{outline:none !important;box-shadow:none !important;border-color:#6D28D9 !important}
 #lockName{margin-bottom:0 !important}
 </style>
-<style>:root,html,body{color-scheme:light only !important}</style>
-<style id="polos">:root{--bg:#FFFFFF !important;--grad:none !important}html,body{background:#FFFFFF !important}</style>
-<style id="mobile">
-@media (max-width:640px){
-  .brand{display:none}
-  .tabbar{padding:6px 8px 0;gap:2px}
-  .tab{padding:10px 12px;font-size:13px}
-  .pw-gate{padding:16px}
-  .pw-box{padding:26px 20px}
-}
-</style>
 </head>
 <body class="locked">
 
@@ -93,7 +83,6 @@
 &lt;html lang=&quot;id&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;UTF-8&quot;&gt;
-&lt;meta name=&quot;color-scheme&quot; content=&quot;light&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
 &lt;title&gt;Piutang Gatsu&lt;/title&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
@@ -136,9 +125,39 @@
     --header-grad: linear-gradient(120deg, #FCF4F1 0%, #F6F2F8 50%, #F1F4FB 100%);
   }
   :root:not([data-theme=&quot;light&quot;]) {
-    
+    @media (prefers-color-scheme: dark) {
+      --bg: #14171C;
+      --surface: #1C2027;
+      --surface-2: #20242C;
+      --ink: #E7E9EC;
+      --muted: #9AA3B2;
+      --faint: #6B7280;
+      --border: #2B303A;
+      --cat-belum-wash: #2E2911;
+      --cat-7-wash: #10262C;
+      --cat-14-wash: #2E1815;
+      --cat-26-wash: #2E2911;
+      --cat-over-wash: #2A1211;
+      --cat-notdue-wash: #23262D;
+      --header-grad: linear-gradient(120deg, #1C1E27 0%, #1E2029 55%, #1A2230 100%);
+    }
   }
-  
+  :root[data-theme=&quot;dark&quot;] {
+    --bg: #14171C;
+    --surface: #1C2027;
+    --surface-2: #20242C;
+    --ink: #E7E9EC;
+    --muted: #9AA3B2;
+    --faint: #6B7280;
+    --border: #2B303A;
+    --cat-belum-wash: #2E2911;
+    --cat-7-wash: #10262C;
+    --cat-14-wash: #2E1815;
+    --cat-26-wash: #2E2911;
+    --cat-over-wash: #2A1211;
+    --cat-notdue-wash: #23262D;
+    --header-grad: linear-gradient(120deg, #1C1E27 0%, #1E2029 55%, #1A2230 100%);
+  }
   html { scroll-padding-top: env(safe-area-inset-top, 0px); }
   * { box-sizing: border-box; }
   body {
@@ -585,8 +604,6 @@
   .fu-sync.err{color:var(--cat-over)}
   .fu-sync.off{color:var(--faint)}
 &lt;/style&gt;
-&lt;style&gt;:root,html,body{color-scheme:light only !important}&lt;/style&gt;
-&lt;style id=&quot;polos&quot;&gt;:root{--bg:#FFFFFF !important;--grad:none !important}html,body{background:#FFFFFF !important}&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 
@@ -765,8 +782,62 @@
     &lt;div id=&quot;detailSections&quot;&gt;&lt;/div&gt;
   &lt;/div&gt;
 
-  &lt;/div&gt;
+  &lt;footer&gt;Kategori dihitung otomatis dari Tgl. Jatuh Tempo setiap kali halaman ini dibuka &amp;mdash; angka &amp;ldquo;Hari&amp;rdquo; selalu mengikuti tanggal hari ini.&lt;br&gt;Versi build: 2026-09-30-v24 (dengan password, sinkron catatan aktif)&lt;/footer&gt;
+&lt;/div&gt;
 
+&lt;script&gt;
+/* ===== Pembacaan kolom lewat JUDUL (bukan posisi A, B, C) =====
+   KJ.peta  : cari letak kolom dari judulnya. KJ.lapor : tampilkan / hapus peringatan judul yang tidak ditemukan. */
+window.KJ = (function () {
+  var laporan = {};
+  function n(v) { return String(v == null ? &quot;&quot; : v).replace(/\[merged\]/ig, &quot;&quot;).toLowerCase().replace(/[^a-z0-9]+/g, &quot; &quot;).trim(); }
+  // spec = { kunci: [&quot;Judul utama&quot;, &quot;judul lain yang diterima&quot;] } -&gt; { kunci: nomor kolom atau -1, hilang: [&quot;Judul utama&quot;, ...] }
+  function peta(baris, spec) {
+    var h = (baris || []).map(n), out = { hilang: [] };
+    Object.keys(spec).forEach(function (k) {
+      out[k] = -1;
+      spec[k].some(function (j) { out[k] = h.indexOf(n(j)); return out[k] &gt; -1; });
+      if (out[k] &lt; 0) out.hilang.push(spec[k][0]);
+    });
+    return out;
+  }
+  function cariBaris(rows, judul, maks) {
+    for (var i = 0; i &lt; rows.length &amp;&amp; i &lt; maks; i++) {
+      var h = (rows[i] || []).map(n);
+      if (judul.every(function (alt) { return alt.some(function (j) { return h.indexOf(n(j)) &gt; -1; }); })) return i;
+    }
+    return -1;
+  }
+  function lapor(jangkar, sumber, hilang, catatan) {
+    var L = laporan[jangkar] = laporan[jangkar] || {};
+    var t = [];
+    if (hilang &amp;&amp; hilang.length) t.push(&quot;judul kolom &quot; + hilang.map(function (x) { return &quot;\u201c&quot; + x + &quot;\u201d&quot;; }).join(&quot;, &quot;) + &quot; tidak ditemukan, jadi datanya tidak ditampilkan.&quot;);
+    if (catatan) t.push(catatan);
+    if (t.length) L[sumber] = t.join(&quot; &quot;); else delete L[sumber];
+    var a = document.querySelector(jangkar); if (!a) return;
+    var id = &quot;kjWarn_&quot; + jangkar.replace(/[^a-z0-9]/gi, &quot;&quot;), box = document.getElementById(id), ks = Object.keys(L);
+    if (!box) {
+      if (!ks.length) return;
+      box = document.createElement(&quot;div&quot;); box.id = id; box.setAttribute(&quot;role&quot;, &quot;alert&quot;);
+      box.style.cssText = &quot;margin:12px 0;padding:10px 14px;border:1px solid #f0c36d;border-left:4px solid #b45309;border-radius:8px;background:#fff7e6;color:#7a4300;font-size:13px;line-height:1.5;text-align:left&quot;;
+      a.parentNode.insertBefore(box, a);
+    }
+    box.style.display = ks.length ? &quot;&quot; : &quot;none&quot;;
+    box.textContent = &quot;&quot;;
+    ks.forEach(function (k) {
+      var d = document.createElement(&quot;div&quot;), b = document.createElement(&quot;b&quot;);
+      b.textContent = &quot;\u26a0 &quot; + k + &quot;: &quot;; d.appendChild(b); d.appendChild(document.createTextNode(L[k])); box.appendChild(d);
+    });
+  }
+  // Kolom yang tanpanya angka pasti salah: hentikan pembacaan, data terakhir yang benar tetap dipakai
+  function wajib(m, spec, kunci, sumber) {
+    var h = kunci.filter(function (k) { return m[k] &lt; 0; }).map(function (k) { return &quot;\u201c&quot; + spec[k][0] + &quot;\u201d&quot;; });
+    if (!h.length) return;
+    var e = new Error(&quot;Judul kolom &quot; + h.join(&quot;, &quot;) + &quot; tidak ditemukan di &quot; + sumber + &quot;.&quot;); e.code = &quot;KOLOM_WAJIB&quot;; throw e;
+  }
+  return { n: n, peta: peta, cariBaris: cariBaris, lapor: lapor, wajib: wajib };
+})();
+&lt;/script&gt;
 &lt;script&gt;
 
 const REPORT_DATE_LABEL_INITIAL = &quot;&quot;; // tidak ada tanggal bawaan: teks &quot;Per : ...&quot; hanya disalin dari Google Sheet
@@ -1688,36 +1759,22 @@ function normDate(v) {
   if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
   return null;
 }
-// Kolom: B=Tanggal C=Fakturno D=Nama F=Namabrg H=Cara J=Divisi K=Status Fnc(Leasing) L=Salesman(sales) M=Supervisor S=Asuransi
-function mapSales(start, end, get) {
+const SALES_KOLOM = { tanggal: [&#x27;Tanggal&#x27;], faktur: [&#x27;Fakturno&#x27;, &#x27;Faktur No.&#x27;], nama: [&#x27;Nama&#x27;], type: [&#x27;Type&#x27;], cara: [&#x27;Cara Pembelian&#x27;], divisi: [&#x27;Divisi&#x27;], leasing: [&#x27;Leasing&#x27;], sales: [&#x27;Salesman&#x27;], spv: [&#x27;Supervisor&#x27;], asuransi: [&#x27;Asuransi&#x27;] };
+function mapSales(start, end, get, c) {
   const nm = v =&gt; { v = v == null ? &#x27;&#x27; : String(v); return (v.includes(&#x27;=&#x27;) ? v.slice(v.indexOf(&#x27;=&#x27;) + 1) : v).trim(); };
   const out = [], seen = new Set();
   for (let r = start; r &lt; end; r++) {
-    const nama = get(r, 3), divisi = get(r, 9), tgl = normDate(get(r, 1));
+    const nama = get(r, c.nama), divisi = get(r, c.divisi), tgl = normDate(get(r, c.tanggal));
     if (!nama || !tgl || divisi !== TARGET_DIVISI) continue;
-    const fk = get(r, 2); if (fk) { if (seen.has(fk)) continue; seen.add(fk); }
-    const asu = get(r, 18);
+    const fk = get(r, c.faktur); if (fk) { if (seen.has(fk)) continue; seen.add(fk); }
+    const asu = get(r, c.asuransi);
     out.push({
-      tanggal: tgl, faktur: get(r, 2), nama: String(nama).trim(), namabrg: get(r, 5), cara: get(r, 7), divisi,
-      leasing: get(r, 10) || &#x27;-&#x27;, salesman: nm(get(r, 11)) || &#x27;-&#x27;, supervisor: String(get(r, 12) || &#x27;-&#x27;).trim(),
+      tanggal: tgl, faktur: get(r, c.faktur), nama: String(nama).trim(), namabrg: get(r, c.type), cara: get(r, c.cara), divisi,
+      leasing: get(r, c.leasing) || &#x27;-&#x27;, salesman: nm(get(r, c.sales)) || &#x27;-&#x27;, supervisor: String(get(r, c.spv) || &#x27;-&#x27;).trim(),
       asuransi: (!asu || asu === &#x27;-&#x27;) ? &#x27;NON ASURANSI&#x27; : String(asu).trim(),
     });
   }
   return out;
-}
-function findHeader(get, max) {
-  for (let r = 0; r &lt; max; r++) { const v = get(r, 2); if (typeof v === &#x27;string&#x27; &amp;&amp; v.trim().toLowerCase() === &#x27;fakturno&#x27;) return r; }
-  return -1;
-}
-function extractSalesFromWorkbook(wb) {
-  for (const n of wb.SheetNames) {
-    const ws = wb.Sheets[n]; if (!ws || !ws[&#x27;!ref&#x27;]) continue;
-    const rg = XLSX.utils.decode_range(ws[&#x27;!ref&#x27;]);
-    const get = (r, c) =&gt; { const x = ws[XLSX.utils.encode_cell({ r, c })]; return x ? x.v : undefined; };
-    const h = findHeader(get, Math.min(rg.e.r, 30));
-    if (h &gt;= 0) return mapSales(h + 1, rg.e.r + 1, get);
-  }
-  return null;
 }
 render();
 renderLeasingTab();
@@ -1740,77 +1797,6 @@ function setSync(state, message) {
     ? ` &amp;middot; Terakhir refresh: &lt;strong&gt;${lastSyncedLabel}&lt;/strong&gt;`
     : &#x27;&#x27;;
   syncTextEl.innerHTML = message + suffix;
-}
-
-function isoFromExcelDate(v) {
-  if (v == null || v === &quot;&quot;) return null;
-  if (v instanceof Date) return v.toISOString().slice(0, 10);
-  if (typeof v === &quot;number&quot;) {
-    const d = XLSX.SSF.parse_date_code(v);
-    if (!d) return null;
-    return `${d.y.toString().padStart(4,&#x27;0&#x27;)}-${String(d.m).padStart(2,&#x27;0&#x27;)}-${String(d.d).padStart(2,&#x27;0&#x27;)}`;
-  }
-  return String(v); // free text like &quot;Belum Buat Tagihan&quot; or &quot;Kontrak Go Rental&quot;
-}
-
-function cellVal(ws, colLetter, r) {
-  const addr = colLetter + (r + 1); // r is 0-based row index
-  const cell = ws[addr];
-  return cell ? cell.v : undefined;
-}
-
-function extractGatsuFromWorkbook(wb) {
-  const ws = wb.Sheets[&quot;Sheet1&quot;];
-  if (!ws || !ws[&#x27;!ref&#x27;]) throw new Error(&quot;Sheet &#x27;Sheet1&#x27; tidak ditemukan&quot;);
-  const range = XLSX.utils.decode_range(ws[&#x27;!ref&#x27;]);
-
-  // Cari baris &quot;Per : ...&quot; di kolom A berdasarkan ISINYA (bukan asumsi posisi baris ke-4),
-  // supaya tetap benar walau ada baris disisipkan/dihapus di atasnya.
-  let reportDateLabel = REPORT_DATE_LABEL;
-  for (let r = 0; r &lt; 20; r++) {
-    const v = cellVal(ws, &#x27;A&#x27;, r);
-    if (typeof v === &#x27;string&#x27; &amp;&amp; v.trim().toLowerCase().startsWith(&#x27;per&#x27;)) {
-      reportDateLabel = v.trim();
-      break;
-    }
-  }
-
-  // Sheet1 adalah laporan final: sudah mengecualikan faktur yang lunas dan sudah
-  // menghitung Divisi/Leasing/Salesman dengan benar. Kolom: A=No, B=No.Cust,
-  // C=Nama Debitur, D=Faktur No., E=TOP, F=Tgl.Jto, G=Jumlah, H=Giro, I=Type,
-  // J=Divisi, K=Cara Pembelian, L=Leasing, M=Salesman (&quot;KODE=Nama Lengkap&quot;),
-  // N=Supervisor, O=Tgl Buat Tagihan, P=Tgl Barcode, Q=Hasil Followup.
-  const out = [];
-  for (let r = range.s.r + 9; r &lt;= range.e.r; r++) { // baris data dimulai dari baris ke-10 (index 9)
-    const nama = cellVal(ws, &#x27;C&#x27;, r);
-    if (nama == null || nama === &quot;&quot;) continue; // lewati baris kosong/sisa template &amp; baris &quot;Total:&quot;
-    const divisi = cellVal(ws, &#x27;J&#x27;, r);
-    if (divisi !== TARGET_DIVISI) continue; // dashboard ini khusus divisi ini
-
-    let salesman = cellVal(ws, &#x27;M&#x27;, r);
-    if (typeof salesman === &#x27;string&#x27; &amp;&amp; salesman.includes(&#x27;=&#x27;)) {
-      salesman = salesman.slice(salesman.indexOf(&#x27;=&#x27;) + 1).trim();
-    }
-    const followupRaw = cellVal(ws, &#x27;Q&#x27;, r);
-
-    out.push({
-      noCust: cellVal(ws, &#x27;B&#x27;, r),
-      nama: nama,
-      faktur: cellVal(ws, &#x27;D&#x27;, r),
-      top: cellVal(ws, &#x27;E&#x27;, r) || 0,
-      tglJto: isoFromExcelDate(cellVal(ws, &#x27;F&#x27;, r)),
-      jumlah: cellVal(ws, &#x27;G&#x27;, r) || 0,
-      type: cellVal(ws, &#x27;I&#x27;, r),
-      cara: cellVal(ws, &#x27;K&#x27;, r) || &quot;-&quot;,
-      leasing: cellVal(ws, &#x27;L&#x27;, r) || &quot;-&quot;,
-      salesman: salesman,
-      supervisor: cellVal(ws, &#x27;N&#x27;, r),
-      tglTagih: isoFromExcelDate(cellVal(ws, &#x27;O&#x27;, r)),
-      tglBarcode: isoFromExcelDate(cellVal(ws, &#x27;P&#x27;, r)),
-      followup: (followupRaw === &quot;#N/A&quot; ? null : followupRaw),
-    });
-  }
-  return { rows: out, reportDateLabel };
 }
 
 function applyNewData(list, reportDateLabel, syncedAt) {
@@ -1845,17 +1831,19 @@ const PERFAKTUR_FILE_ID = &#x27;1ul2WqwEb4X66Q6CYdycNvtyaLu08axFkZL75FI-qdmM&#x2
 const PERFAKTUR_PUB_GID = &#x27;&#x27;; // opsional: isi angka gid sheet &quot;Data PerFaktur&quot; (dari alamat #gid=...) bila file Google Sheet tidak dibagikan &quot;Siapa saja yang memiliki link&quot; tetapi sudah di-publish ke web
 /* ===== Sheet &quot;Data&quot;: Type, Divisi, Cara Pembelian, Leasing, Salesman, Supervisor dicocokkan per Faktur No. (bukan dari Sheet1) ===== */
 let dsLast = null;
-function dsDivisi(r) { let d = String(r[9] == null ? &#x27;&#x27; : r[9]).trim(); if (!d) { const raw = String(r[8] == null ? &#x27;&#x27; : r[8]).trim(); if (raw) d = raw.replace(/\s+mobil$/i, &#x27;&#x27;); } return d; }
+const DS_KOLOM = { faktur: [&#x27;Fakturno&#x27;, &#x27;Faktur No.&#x27;], type: [&#x27;Type&#x27;], cara: [&#x27;Cara Pembelian&#x27;], divisi: [&#x27;Divisi&#x27;], leasing: [&#x27;Leasing&#x27;], sales: [&#x27;Salesman&#x27;], spv: [&#x27;Supervisor&#x27;] };
+function dsDivisi(r, c, cSis) { let d = String(r[c.divisi] == null ? &#x27;&#x27; : r[c.divisi]).trim(); if (!d) { const raw = String(r[cSis] == null ? &#x27;&#x27; : r[cSis]).trim(); if (raw) d = raw.replace(/\s+mobil$/i, &#x27;&#x27;); } return d; }
 function dsTxt(v) { return pfClean(v); }
 function buildDataLookup(rows) {
-  let h = -1;
-  for (let i = 0; i &lt; rows.length &amp;&amp; i &lt; 40; i++) { const r = rows[i]; if (r &amp;&amp; String(r[0]).trim() === &#x27;No&#x27; &amp;&amp; String(r[1]).trim() === &#x27;Tanggal&#x27;) { h = i; break; } }
+  const h = KJ.cariBaris(rows, [DS_KOLOM.faktur], 40), c = KJ.peta(h &lt; 0 ? [] : rows[h], DS_KOLOM);
+  KJ.lapor(&#x27;hr.header-divider&#x27;, &#x27;Sheet &quot;Data&quot;&#x27;, c.hilang);
   if (h &lt; 0) return null;
+  const cSis = KJ.peta(rows[h], { s: [&#x27;Divisi Sistem&#x27;] }).s; // dipakai hanya bila kolom Divisi kosong
   const map = {}; let n = 0;
   for (let i = h + 1; i &lt; rows.length; i++) {
-    const r = rows[i], k = pfKey(r &amp;&amp; r[2]);
+    const r = rows[i], k = pfKey(r &amp;&amp; r[c.faktur]);
     if (!k) continue;
-    map[k] = { type: dsTxt(r[5]), cara: dsTxt(r[7]), divisi: dsDivisi(r), leasing: dsTxt(r[10]), sales: dsTxt(r[11]), spv: dsTxt(r[12]) };
+    map[k] = { type: dsTxt(r[c.type]), cara: dsTxt(r[c.cara]), divisi: dsDivisi(r, c, cSis), leasing: dsTxt(r[c.leasing]), sales: dsTxt(r[c.sales]), spv: dsTxt(r[c.spv]) };
     n++;
   }
   return n ? map : null;
@@ -1905,7 +1893,7 @@ function pfBuildMap(rows, c) {
   }
   if (!n) return null;
   Object.keys(map).forEach(k =&gt; { if (map[k].barcode) nb++; });
-  pfInfo = { n, nb, hasBarcode: c.b &gt; -1, header: c.b &gt; -1 ? String(rows[c.i][c.b]).trim() : &#x27;&#x27;, headers: c.headers };
+  pfInfo = { n, nb, hasBarcode: c.b &gt; -1, hasTagih: c.t &gt; -1, header: c.b &gt; -1 ? String(rows[c.i][c.b]).trim() : &#x27;&#x27;, headers: c.headers };
   return map;
 }
 async function pfFetchRows(url) {
@@ -1931,6 +1919,7 @@ async function fetchPerFaktur() {
         if (!m) { lastErr = &#x27;judul kolom Faktur No. / Tgl Buat Tagihan / Tgl Barcode tidak ditemukan&#x27;; continue; }
         if (pfInfo.hasBarcode) {
           pfLast = m; pfLastInfo = pfInfo; pfGoodUrl = u;
+          KJ.lapor(&#x27;hr.header-divider&#x27;, &#x27;Sheet &quot;Data Per Faktur&quot;&#x27;, [pfInfo.hasTagih ? &#x27;&#x27; : &#x27;Tgl Buat Tagihan&#x27;].filter(Boolean), pfInfo.hasTagih ? &#x27;&#x27; : &#x27;Status &quot;Belum Buat Tagihan&quot; jangan dipakai dulu.&#x27;);
           pfStatus = { level: &#x27;ok&#x27;, text: &#x27;Tgl Barcode dibaca dari sheet &quot;Data Per Faktur&quot;, kolom &quot;&#x27; + pfInfo.header + &#x27;&quot;&#x27; };
           pfShowNote(); return m;
         }
@@ -1943,6 +1932,7 @@ async function fetchPerFaktur() {
   }
   if (partial) {
     pfLast = partial; pfLastInfo = partialInfo;
+    KJ.lapor(&#x27;hr.header-divider&#x27;, &#x27;Sheet &quot;Data Per Faktur&quot;&#x27;, [&#x27;Tgl Barcode&#x27;].filter(Boolean));
     pfStatus = { level: &#x27;err&#x27;, text: &#x27;Sheet &quot;Data Per Faktur&quot; terbaca, tetapi kolom berjudul &quot;Tgl Barcode&quot; tidak ditemukan. Judul yang terbaca: &#x27; + partialInfo.headers.slice(0, 14).join(&#x27; | &#x27;) };
     pfShowNote(); return partial;
   }
@@ -2033,29 +2023,44 @@ function csvIso(s, fmt) {
   }
   return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null;
 }
-function parsePiutangCsv(csv, pf, ds) {
-  let label = null, h = -1;
-  for (let i = 0; i &lt; csv.length &amp;&amp; i &lt; 40; i++) {
-    const row = csv[i] || [];
-    if (!label) for (const c of row) { const t = String(c || &#x27;&#x27;).trim(); if (/^Per\b/i.test(t)) { label = t; break; } }  // salin teks sel apa adanya
-    if ((cellStr(row[0]) === &#x27;No&#x27; &amp;&amp; cellStr(row[1]) === &#x27;No.Cust&#x27;) || cellStr(row[2]).toLowerCase() === &#x27;nama debitur&#x27;) { h = i; break; }
-  }
+/* Sheet1: letak kolom dicari dari judul. S1_CADANGAN hanya dipakai bila sheet &quot;Data&quot; / &quot;Data Per Faktur&quot; tidak memuat faktur itu, jadi boleh tidak ada. */
+const S1_KOLOM = {
+  noCust: [&#x27;No.Cust&#x27;], nama: [&#x27;Nama Debitur&#x27;], faktur: [&#x27;Faktur No.&#x27;, &#x27;Fakturno&#x27;], top: [&#x27;TOP&#x27;], jto: [&#x27;Tgl.Jto&#x27;, &#x27;Tgl Jto&#x27;], jumlah: [&#x27;Jumlah&#x27;] };
+const S1_CADANGAN = { giro: [&#x27;Giro&#x27;], type: [&#x27;Type&#x27;], divisi: [&#x27;Divisi&#x27;], cara: [&#x27;Cara Pembelian&#x27;], leasing: [&#x27;Leasing&#x27;], salesman: [&#x27;Salesman&#x27;], supervisor: [&#x27;Supervisor&#x27;], tagih: [&#x27;Tgl Buat Tagihan&#x27;], followup: [&#x27;Hasil Followup&#x27;] };
+function petaSheet1(rows) {
+  const h = KJ.cariBaris(rows, [S1_KOLOM.nama, S1_KOLOM.faktur], 40);
   if (h &lt; 0) { const e = new Error(&#x27;Header tidak ditemukan&#x27;); e.code = &#x27;HEADER_NOT_FOUND&#x27;; throw e; }
-  const body = csv.slice(h + 1).filter(r =&gt; r &amp;&amp; cellStr(r[2]) &amp;&amp; ![&#x27;total:&#x27;, &#x27;nama debitur&#x27;].includes(cellStr(r[2]).toLowerCase()) &amp;&amp; cellNum(r[6]));
-  const fmt = detectDateFormat(body.map(r =&gt; r[5]));
+  const c = KJ.peta(rows[h], S1_KOLOM);
+  KJ.lapor(&#x27;hr.header-divider&#x27;, &#x27;Sheet1 (piutang)&#x27;, c.hilang);
+  KJ.wajib(c, S1_KOLOM, [&#x27;nama&#x27;, &#x27;faktur&#x27;, &#x27;jto&#x27;, &#x27;jumlah&#x27;], &#x27;Sheet1&#x27;);
+  return Object.assign(KJ.peta(rows[h], S1_CADANGAN), c, { h });
+}
+// Faktur yang divisinya tidak diketahui tidak bisa dimasukkan ke cabang mana pun: jangan hilang diam-diam
+function laporTanpaDivisi(tanpa, total) {
+  if (total &amp;&amp; tanpa === total) { KJ.lapor(&#x27;hr.header-divider&#x27;, &#x27;Divisi faktur&#x27;, []); const e = new Error(&#x27;Divisi tidak terbaca: sheet &quot;Data&quot; belum bisa dibaca dan Sheet1 tidak punya kolom Divisi.&#x27;); e.code = &#x27;KOLOM_WAJIB&#x27;; throw e; }
+  KJ.lapor(&#x27;hr.header-divider&#x27;, &#x27;Divisi faktur&#x27;, [], tanpa ? tanpa + &#x27; faktur piutang tidak ditemukan di sheet &quot;Data&quot;, jadi divisinya tidak diketahui dan tidak dihitung di cabang mana pun.&#x27; : &#x27;&#x27;);
+}
+function parsePiutangCsv(csv, pf, ds) {
+  const c = petaSheet1(csv), g = (r, k) =&gt; c[k] &lt; 0 ? &#x27;&#x27; : r[c[k]];
+  let label = null;
+  for (let i = 0; i &lt; c.h &amp;&amp; !label; i++) for (const x of csv[i] || []) { const t = String(x || &#x27;&#x27;).trim(); if (/^Per\b/i.test(t)) { label = t; break; } }  // salin teks sel apa adanya
+  const body = csv.slice(c.h + 1).filter(r =&gt; r &amp;&amp; cellStr(g(r, &#x27;nama&#x27;)) &amp;&amp; ![&#x27;total:&#x27;, &#x27;nama debitur&#x27;].includes(cellStr(g(r, &#x27;nama&#x27;)).toLowerCase()) &amp;&amp; cellNum(g(r, &#x27;jumlah&#x27;)));
+  const divisiDari = r =&gt; { const D = ds ? ds[pfKey(g(r, &#x27;faktur&#x27;))] : null; return (D &amp;&amp; D.divisi) || cellStr(g(r, &#x27;divisi&#x27;)); };
+  laporTanpaDivisi(body.filter(r =&gt; !divisiDari(r)).length, body.length);
+  const fmt = detectDateFormat(body.map(r =&gt; g(r, &#x27;jto&#x27;)));
   const nm = v =&gt; { v = cellStr(v); return v.includes(&#x27;=&#x27;) ? v.slice(v.indexOf(&#x27;=&#x27;) + 1).trim() : v; };
   const dateOrText = v =&gt; { v = cellStr(v); return csvIso(v, fmt) || (v &amp;&amp; v !== &#x27;#N/A&#x27; ? v : null); };
-  const list = body.filter(r =&gt; { const D = ds ? ds[pfKey(r[3])] : null; return ((D &amp;&amp; D.divisi) || cellStr(r[9])) === TARGET_DIVISI; }).map(r =&gt; {
-    const t = cellStr(r[4]), fu = cellStr(r[16]);
-    const D = ds ? (ds[pfKey(r[3])] || null) : null; // sheet &quot;Data&quot; (cocok Faktur No.)
-    const L = pf ? (pf[pfKey(r[3])] || null) : null; // sheet &quot;Data PerFaktur&quot; (cocok Faktur No.)
+  const list = body.filter(r =&gt; divisiDari(r) === TARGET_DIVISI).map(r =&gt; {
+    const t = cellStr(g(r, &#x27;top&#x27;)), fu = cellStr(g(r, &#x27;followup&#x27;));
+    const D = ds ? (ds[pfKey(g(r, &#x27;faktur&#x27;))] || null) : null; // sheet &quot;Data&quot; (cocok Faktur No.)
+    const L = pf ? (pf[pfKey(g(r, &#x27;faktur&#x27;))] || null) : null; // sheet &quot;Data PerFaktur&quot; (cocok Faktur No.)
     return {
-      noCust: cellStr(r[1]), nama: cellStr(r[2]), faktur: cellStr(r[3]),
+      noCust: cellStr(g(r, &#x27;noCust&#x27;)), nama: cellStr(g(r, &#x27;nama&#x27;)), faktur: cellStr(g(r, &#x27;faktur&#x27;)),
       top: t === &#x27;&#x27; ? 0 : (/^\d+$/.test(t) ? Number(t) : t),
-      tglJto: csvIso(r[5], fmt), jumlah: cellNum(r[6]), type: D ? D.type : cellStr(r[8]),
-      cara: (D &amp;&amp; D.cara) || cellStr(r[10]) || &#x27;-&#x27;, leasing: (D ? D.leasing : cellStr(r[11])) || &#x27;-&#x27;,
-      salesman: nm(D ? D.sales : r[12]), supervisor: D ? D.spv : cellStr(r[13]),
-      tglTagih: pf ? dateOrText((L &amp;&amp; L.tagih) || &#x27;Belum Buat Tagihan&#x27;) : dateOrText(r[14]), tglBarcode: pf ? dateOrText(L ? L.barcode : &#x27;&#x27;) : null, // hanya dari sheet Data Per Faktur
+      tglJto: csvIso(g(r, &#x27;jto&#x27;), fmt), jumlah: cellNum(g(r, &#x27;jumlah&#x27;)), type: D ? D.type : cellStr(g(r, &#x27;type&#x27;)),
+      cara: (D &amp;&amp; D.cara) || cellStr(g(r, &#x27;cara&#x27;)) || &#x27;-&#x27;, leasing: (D ? D.leasing : cellStr(g(r, &#x27;leasing&#x27;))) || &#x27;-&#x27;,
+      salesman: nm(D ? D.sales : g(r, &#x27;salesman&#x27;)), supervisor: D ? D.spv : cellStr(g(r, &#x27;supervisor&#x27;)),
+      tglTagih: pf ? dateOrText((L &amp;&amp; L.tagih) || &#x27;Belum Buat Tagihan&#x27;) : dateOrText(g(r, &#x27;tagih&#x27;)), tglBarcode: pf ? dateOrText(L ? L.barcode : &#x27;&#x27;) : null, // hanya dari sheet Data Per Faktur
       followup: fu === &#x27;#N/A&#x27; ? null : (fu || null),
     };
   });
@@ -2063,10 +2068,13 @@ function parsePiutangCsv(csv, pf, ds) {
 }
 function parseSalesCsv(csv) {
   const get = (r, c) =&gt; { const row = csv[r]; return row ? row[c] : undefined; };
-  const h = findHeader(get, Math.min(csv.length, 30));
+  const h = KJ.cariBaris(csv, [SALES_KOLOM.faktur], 30);
   if (h &lt; 0) { const e = new Error(&#x27;Header sheet Data tidak ditemukan&#x27;); e.code = &#x27;HEADER_NOT_FOUND&#x27;; throw e; }
-  SALES_DATE_FMT = detectDateFormat(csv.slice(h + 1).map(r =&gt; r &amp;&amp; r[1]));
-  return mapSales(h + 1, csv.length, get);
+  const c = KJ.peta(csv[h], SALES_KOLOM);
+  KJ.lapor(&#x27;hr.header-divider&#x27;, &#x27;Sheet &quot;Data&quot; (penjualan)&#x27;, c.hilang);
+  KJ.wajib(c, SALES_KOLOM, [&#x27;tanggal&#x27;, &#x27;nama&#x27;, &#x27;divisi&#x27;], &#x27;sheet Data&#x27;);
+  SALES_DATE_FMT = detectDateFormat(csv.slice(h + 1).map(r =&gt; r &amp;&amp; r[c.tanggal]));
+  return mapSales(h + 1, csv.length, get, c);
 }
 
 const refreshBtn = document.getElementById(&#x27;refreshBtn&#x27;);
@@ -2082,6 +2090,7 @@ async function fetchCsv(url) {
 function syncErrorMessage(err) {
   const code = err &amp;&amp; err.code;
   if (code === &#x27;HEADER_NOT_FOUND&#x27;) return &#x27;Format header sheet tidak dikenali — mungkin struktur laporan berubah. Menampilkan data terakhir.&#x27;;
+  if (code === &#x27;KOLOM_WAJIB&#x27;) return err.message + &#x27; Menampilkan data terakhir.&#x27;;
   if (String(code).startsWith(&#x27;HTTP_&#x27;)) return `Google Sheets menolak permintaan (${code}). Pastikan sheet masih di-publish ke web. Menampilkan data terakhir.`;
   return &#x27;Gagal mengambil data — periksa koneksi internet. Menampilkan data terakhir.&#x27;;
 }
@@ -2123,7 +2132,6 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
 &lt;html lang=&quot;id&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
-&lt;meta name=&quot;color-scheme&quot; content=&quot;light&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
 &lt;title&gt;BPKB Belum Diserahkan (Cash) - Gatsu&lt;/title&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
@@ -2249,34 +2257,6 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
     .cards { grid-template-columns: 1fr 1fr 1fr; }
   }
 &lt;/style&gt;
-&lt;style&gt;:root,html,body{color-scheme:light only !important}&lt;/style&gt;
-&lt;style id=&quot;mobile&quot;&gt;
-@media (max-width:600px){
-  main{padding:16px 12px 32px}
-  h1{font-size:1.7rem;overflow-wrap:anywhere}
-  .top{gap:10px;padding-bottom:12px}
-  .sync,.sync-row{text-align:left;justify-content:flex-start}
-  .sync-text{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
-  .source{overflow-wrap:anywhere}
-  .bar{margin:14px 0;padding:10px 14px;overflow-wrap:anywhere}
-  .cards{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-  .card{padding:14px 16px}
-  .card.big{grid-column:1/-1;grid-row:auto;padding:20px}
-  .bigval{font-size:3rem;margin:8px 0 10px}
-  .val{font-size:1.3rem}
-  .lbl{margin-bottom:6px;font-size:13px}
-  .unit{font-size:13px}
-  .sechead{flex-wrap:wrap;gap:4px 12px;margin:22px 0 8px}
-  .sechead h2{font-size:1.4rem}
-  .tabs,.views{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .tab,.view{flex:0 0 auto;white-space:nowrap}
-  .view{padding:14px 14px 10px;font-size:.95rem}
-  .tools{gap:8px}
-  .tools input[type=&quot;search&quot;]{flex:1 1 100%}
-  thead th{padding:10px 8px}
-  tbody td{padding:8px}
-}
-&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;main&gt;
@@ -2360,12 +2340,66 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
     &lt;/table&gt;
     &lt;div class=&quot;empty&quot; id=&quot;supEmpty&quot; hidden&gt;&lt;/div&gt;
   &lt;/div&gt;
-  &lt;/main&gt;
+  &lt;p class=&quot;foot&quot;&gt;Umur (hari) dihitung otomatis: tanggal hari ini dikurangi Terima Tanggal BPKB (dibulatkan). Kategori &amp;lt; 60, &amp;gt; 60, dan &amp;gt; 90 hari mengikuti umur tersebut. Salesman, Supervisor, dan Divisi dibaca otomatis dari sheet Data berdasarkan No. BAST. Klik kartu ringkasan untuk menampilkan daftar unitnya. Tab Detail Per Supervisor menampilkan unit milik satu supervisor. Data diperbarui otomatis tiap 2 menit.&lt;/p&gt;
+&lt;/main&gt;
 &lt;div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
 
 &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js&quot;&gt;&lt;/script&gt;
 &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js&quot;&gt;&lt;/script&gt;
 &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+/* ===== Pembacaan kolom lewat JUDUL (bukan posisi A, B, C) =====
+   KJ.peta  : cari letak kolom dari judulnya. KJ.lapor : tampilkan / hapus peringatan judul yang tidak ditemukan. */
+window.KJ = (function () {
+  var laporan = {};
+  function n(v) { return String(v == null ? &quot;&quot; : v).replace(/\[merged\]/ig, &quot;&quot;).toLowerCase().replace(/[^a-z0-9]+/g, &quot; &quot;).trim(); }
+  // spec = { kunci: [&quot;Judul utama&quot;, &quot;judul lain yang diterima&quot;] } -&gt; { kunci: nomor kolom atau -1, hilang: [&quot;Judul utama&quot;, ...] }
+  function peta(baris, spec) {
+    var h = (baris || []).map(n), out = { hilang: [] };
+    Object.keys(spec).forEach(function (k) {
+      out[k] = -1;
+      spec[k].some(function (j) { out[k] = h.indexOf(n(j)); return out[k] &gt; -1; });
+      if (out[k] &lt; 0) out.hilang.push(spec[k][0]);
+    });
+    return out;
+  }
+  function cariBaris(rows, judul, maks) {
+    for (var i = 0; i &lt; rows.length &amp;&amp; i &lt; maks; i++) {
+      var h = (rows[i] || []).map(n);
+      if (judul.every(function (alt) { return alt.some(function (j) { return h.indexOf(n(j)) &gt; -1; }); })) return i;
+    }
+    return -1;
+  }
+  function lapor(jangkar, sumber, hilang, catatan) {
+    var L = laporan[jangkar] = laporan[jangkar] || {};
+    var t = [];
+    if (hilang &amp;&amp; hilang.length) t.push(&quot;judul kolom &quot; + hilang.map(function (x) { return &quot;\u201c&quot; + x + &quot;\u201d&quot;; }).join(&quot;, &quot;) + &quot; tidak ditemukan, jadi datanya tidak ditampilkan.&quot;);
+    if (catatan) t.push(catatan);
+    if (t.length) L[sumber] = t.join(&quot; &quot;); else delete L[sumber];
+    var a = document.querySelector(jangkar); if (!a) return;
+    var id = &quot;kjWarn_&quot; + jangkar.replace(/[^a-z0-9]/gi, &quot;&quot;), box = document.getElementById(id), ks = Object.keys(L);
+    if (!box) {
+      if (!ks.length) return;
+      box = document.createElement(&quot;div&quot;); box.id = id; box.setAttribute(&quot;role&quot;, &quot;alert&quot;);
+      box.style.cssText = &quot;margin:12px 0;padding:10px 14px;border:1px solid #f0c36d;border-left:4px solid #b45309;border-radius:8px;background:#fff7e6;color:#7a4300;font-size:13px;line-height:1.5;text-align:left&quot;;
+      a.parentNode.insertBefore(box, a);
+    }
+    box.style.display = ks.length ? &quot;&quot; : &quot;none&quot;;
+    box.textContent = &quot;&quot;;
+    ks.forEach(function (k) {
+      var d = document.createElement(&quot;div&quot;), b = document.createElement(&quot;b&quot;);
+      b.textContent = &quot;\u26a0 &quot; + k + &quot;: &quot;; d.appendChild(b); d.appendChild(document.createTextNode(L[k])); box.appendChild(d);
+    });
+  }
+  // Kolom yang tanpanya angka pasti salah: hentikan pembacaan, data terakhir yang benar tetap dipakai
+  function wajib(m, spec, kunci, sumber) {
+    var h = kunci.filter(function (k) { return m[k] &lt; 0; }).map(function (k) { return &quot;\u201c&quot; + spec[k][0] + &quot;\u201d&quot;; });
+    if (!h.length) return;
+    var e = new Error(&quot;Judul kolom &quot; + h.join(&quot;, &quot;) + &quot; tidak ditemukan di &quot; + sumber + &quot;.&quot;); e.code = &quot;KOLOM_WAJIB&quot;; throw e;
+  }
+  return { n: n, peta: peta, cariBaris: cariBaris, lapor: lapor, wajib: wajib };
+})();
+&lt;/script&gt;
 &lt;script&gt;
 (function () {
   /* ---------- konfigurasi ---------- */
@@ -2432,21 +2466,6 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
     var m = /^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2}))?/.exec(v || &quot;&quot;);
     return m ? m[3] + m[2] + m[1] + (m[4] || &quot;00&quot;) + (m[5] || &quot;00&quot;) : &quot;000000000000&quot;;
   }
-  // Serah Tanggal: kosong tetap kosong; bila ada isi dipertahankan (tanggal diseragamkan dd/mm/yyyy, jam ikut bila bukan 00:00)
-  function normStamp(v) {
-    v = String(v == null ? &quot;&quot; : v).trim();
-    if (!v || v === &quot;-&quot;) return &quot;&quot;;
-    var m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})(?:[ T]+(\d{1,2}):(\d{2}))?/.exec(v), d, t = &quot;&quot;;
-    if (m) { d = (&quot;0&quot; + m[1]).slice(-2) + &quot;/&quot; + (&quot;0&quot; + m[2]).slice(-2) + &quot;/&quot; + m[3]; }
-    else {
-      m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T]+(\d{1,2}):(\d{2}))?/.exec(v);
-      if (!m) return v;
-      d = m[3] + &quot;/&quot; + m[2] + &quot;/&quot; + m[1];
-    }
-    if (m[4] !== undefined &amp;&amp; !(parseInt(m[4], 10) === 0 &amp;&amp; parseInt(m[5], 10) === 0)) t = &quot; &quot; + (&quot;0&quot; + m[4]).slice(-2) + &quot;:&quot; + m[5];
-    return d + t;
-  }
-
   // Umur dari kolom &quot;Hari&quot; (Y): angka desimal, mis. 35.33 -&gt; 35. Bila sudah angka (jalur xlsx) dipakai langsung;
   // bila berupa teks (jalur CSV) dibaca dengan num().
   function hariVal(v) {
@@ -2454,10 +2473,6 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
     return num(v);
   }
 
-  // Kolom sheet cabang: B=1 Customer, C=2 STNK a/n, D=3 NoRangka, G=6 No Polisi, I=8 Serah STNK,
-  // J=9 Nomor BPKB, K=10 Terima Tanggal (BPKB), L=11 &lt;60Hr, M=12 &gt;60Hr, N=13 &gt;90Hr, O=14 Leasing,
-  // U=20 Salesman, V=21 Supervisor, X=23 Serah Tanggal, Y=24 Hari
-  // raw = isi sheet yang sama dalam bentuk angka asli (opsional), dipakai untuk membaca kolom Hari
   // Terima Tanggal BPKB -&gt; waktu (ms, tanpa zona). Angka serial Excel (jalur xlsx) atau teks dd/mm/yyyy[ hh:mm[:ss]] / yyyy-mm-dd[ hh:mm] (jalur CSV).
   function terimaMs(v) {
     if (typeof v === &quot;number&quot;) return isFinite(v) &amp;&amp; v &gt; 20000 ? Math.round((v - 25569) * 86400000) : null;
@@ -2477,26 +2492,44 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
     return Math.round((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - ms) / 86400000);
   }
 
-  // Kolom sheet cabang yang dicari lewat JUDUL (supaya kolom lain boleh dihapus): Leasing, No. Bast, Serah Tanggal (X), dan
-  // (hanya untuk cadangan bila sheet Data tidak terbaca) Salesman + Supervisor hasil VLOOKUP.
-  function bpkbCols(table) {
-    var col = { leasing: 14, bast: 18, serah: 23, sales: -1, spv: -1 };
-    for (var i = 0; i &lt; table.length &amp;&amp; i &lt; 20; i++) {
-      var r = table[i] || [];
-      if (String(r[0] == null ? &quot;&quot; : r[0]).trim().toLowerCase() !== &quot;no&quot; || String(r[1] == null ? &quot;&quot; : r[1]).toLowerCase().indexOf(&quot;customer&quot;) &lt; 0) continue;
-      var h = r.map(function (x) { return String(x == null ? &quot;&quot; : x).replace(/\s+/g, &quot; &quot;).trim().toLowerCase(); });
-      col = { leasing: -1, bast: -1, serah: -1, sales: -1, spv: -1 };
-      h.forEach(function (t, j) {
-        if (t === &quot;leasing&quot;) col.leasing = j;
-        else if (t === &quot;no. bast&quot; || t === &quot;no bast&quot; || t === &quot;nobast&quot;) col.bast = j;
-        else if (t === &quot;serah tanggal&quot; &amp;&amp; j &gt; 10) col.serah = j;
-        else if (t === &quot;supervisor&quot;) col.spv = j;
-      });
-      if (col.spv &gt; 0 &amp;&amp; h[col.spv - 1] === &quot;salesman&quot;) col.sales = col.spv - 1;
-      break;
-    }
-    return col;
+  // Letak semua kolom sheet cabang dicari dari JUDUL. Judulnya dua baris: baris atas &quot;STNK&quot; / &quot;BPKB&quot;, baris bawah &quot;No Polisi&quot;, &quot;Terima Tanggal&quot;, dst.
+  // Karena itu &quot;Terima Tanggal&quot; di bawah STNK dan di bawah BPKB tidak tertukar.
+  var KOLOM = {
+    no: [&quot;No&quot;, /^no$/], cust: [&quot;CustomerNama&quot;, /^(customer ?nama|nama customer|customer)$/], stnk: [&quot;STNK a/n&quot;, /^stnk a n$/], rangka: [&quot;NoRangka&quot;, /^no ?rangka$/],
+    polisi: [&quot;No Polisi (STNK)&quot;, /^(stnk )?no polisi$/], serahStnk: [&quot;Serah Tanggal (STNK)&quot;, /^(stnk serah tanggal|serah tanggal stnk)$/],
+    nomor: [&quot;Nomor (BPKB)&quot;, /^(bpkb nomor|nomor bpkb|no bpkb)$/], terima: [&quot;Terima Tanggal (BPKB)&quot;, /^(bpkb terima tanggal|terima tanggal bpkb)$/],
+    leasing: [&quot;Leasing&quot;, /^leasing$/], bast: [&quot;No. Bast&quot;, /^no ?bast$/]
+  };
+  function isHeader(r) {
+    var h = (r || []).map(KJ.n);
+    return h.indexOf(&quot;no&quot;) &gt; -1 &amp;&amp; h.some(function (x) { return KOLOM.cust[1].test(x); });
   }
+  // head = [baris judul atas, baris judul bawah]; bila tidak diberikan dicari di dalam table
+  function mapCols(table, head) {
+    var M = { sales: -1, spv: -1, div: -1, hilang: [] }, i, j;
+    if (!head) {
+      for (i = 0; i &lt; table.length &amp;&amp; i &lt; 20; i++) if (isHeader(table[i])) { head = [table[i], table[i + 1]]; break; }
+    }
+    if (!head) throw { code: &quot;struktur&quot;, message: &#x27;Baris judul kolom (&quot;No&quot;, &quot;CustomerNama&quot;) tidak ditemukan di sheet cabang.&#x27; };
+    var a = (head[0] || []).map(KJ.n), b = (head[1] || []).map(KJ.n), grp = &quot;&quot;, full = [];
+    if (/^\d+$/.test(b[a.indexOf(&quot;no&quot;)] || &quot;&quot;)) b = [];          // judul hanya satu baris: baris berikutnya sudah data
+    for (j = 0; j &lt; Math.max(a.length, b.length); j++) {
+      if (a[j]) grp = a[j];
+      full[j] = b[j] ? grp + &quot; &quot; + b[j] : (a[j] || &quot;&quot;);
+      if (full[j] === &quot;salesman&quot;) M.sales = j;                   // bila ada dua, yang paling kanan berisi KODE=NAMA
+      else if (full[j] === &quot;supervisor&quot;) M.spv = j;
+      else if (full[j] === &quot;divisi&quot;) M.div = j;
+    }
+    Object.keys(KOLOM).forEach(function (k) {
+      M[k] = -1;
+      for (j = 0; j &lt; full.length; j++) if (KOLOM[k][1].test(full[j])) { M[k] = j; break; }
+      if (M[k] &lt; 0) M.hilang.push(KOLOM[k][0]);
+    });
+    if (M.no &lt; 0 || M.leasing &lt; 0) throw { code: &quot;struktur&quot;, message: &#x27;Judul kolom &quot;&#x27; + (M.no &lt; 0 ? &quot;No&quot; : &quot;Leasing&quot;) + &#x27;&quot; tidak ditemukan di sheet cabang.&#x27; };
+    return M;
+  }
+  function sel(c, j) { return j &lt; 0 || c[j] == null ? &quot;&quot; : c[j]; }
+
   function bastKey(v) { return String(v == null ? &quot;&quot; : v).replace(/\s+/g, &quot; &quot;).trim().toUpperCase(); }
   // Nama divisi dari sheet Data -&gt; nama divisi dashboard (Gatsu / Gagak Hitam / Flamboyan); tak dikenal -&gt; &quot;&quot; (pakai nama sheet cabang)
   function canonDiv(s) {
@@ -2507,25 +2540,19 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
     if (l.indexOf(&quot;flamboyan&quot;) &gt; -1) return &quot;Flamboyan&quot;;
     return &quot;&quot;;
   }
-  // Sheet &quot;Data&quot;: satu baris per No. BAST -&gt; Salesman (&quot;KODE=NAMA LENGKAP&quot;), Supervisor, Divisi. Kolom dicari lewat judul (cadangan: A, B, C, D).
+  // Sheet &quot;Data&quot;: satu baris per No. BAST -&gt; Salesman (&quot;KODE=NAMA LENGKAP&quot;), Supervisor, Divisi. Kolom dicari lewat judul.
   function buildLookup(rows) {
     if (!rows || !rows.length) return null;
-    var iB = 0, iS = 1, iP = 2, iD = 3, i, j;
-    for (i = 0; i &lt; rows.length &amp;&amp; i &lt; 10; i++) {
-      var h = (rows[i] || []).map(function (x) { return String(x == null ? &quot;&quot; : x).trim().toLowerCase(); });
-      if (h.indexOf(&quot;bast&quot;) &gt; -1 || h.indexOf(&quot;no. bast&quot;) &gt; -1) {
-        iB = Math.max(h.indexOf(&quot;bast&quot;), h.indexOf(&quot;no. bast&quot;));
-        if (h.indexOf(&quot;salesman&quot;) &gt; -1) iS = h.indexOf(&quot;salesman&quot;);
-        if (h.indexOf(&quot;supervisor&quot;) &gt; -1) iP = h.indexOf(&quot;supervisor&quot;);
-        if (h.indexOf(&quot;divisi&quot;) &gt; -1) iD = h.indexOf(&quot;divisi&quot;);
-        rows = rows.slice(i + 1); break;
-      }
-    }
+    var SP = { b: [&quot;BAST&quot;, &quot;No. Bast&quot;], s: [&quot;Salesman&quot;], v: [&quot;Supervisor&quot;], d: [&quot;Divisi&quot;] };
+    var h = KJ.cariBaris(rows, [SP.b], 10), ci = KJ.peta(h &lt; 0 ? [] : rows[h], SP), j;
+    KJ.lapor(&quot;#bar&quot;, &#x27;Sheet &quot;Data&quot;&#x27;, ci.hilang);
+    if (h &lt; 0) return null;
+    rows = rows.slice(h + 1);
     var map = {}, n = 0;
     for (j = 0; j &lt; rows.length; j++) {
-      var r = rows[j], k = bastKey(r &amp;&amp; r[iB]);
+      var r = rows[j], k = bastKey(r &amp;&amp; r[ci.b]);
       if (!k) continue;
-      map[k] = { sales: cleanName(r[iS]), spv: String(r[iP] == null ? &quot;&quot; : r[iP]).trim(), div: String(r[iD] == null ? &quot;&quot; : r[iD]).trim() };
+      map[k] = { sales: cleanName(r[ci.s]), spv: String(r[ci.v] == null ? &quot;&quot; : r[ci.v]).trim(), div: String(r[ci.d] == null ? &quot;&quot; : r[ci.d]).trim() };
       n++;
     }
     return n ? map : null;
@@ -2540,26 +2567,27 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
   }
   function cleanVal(v) { v = String(v == null ? &quot;&quot; : v).trim(); return v.charAt(0) === &quot;#&quot; ? &quot;&quot; : v; }
 
-  function extract(table, raw, ambilFn, look) {
-    var res = [], cols = bpkbCols(table);
+  function extract(table, raw, look, head) {
+    var res = [], cols = mapCols(table, head);
+    if (cols.spv &lt; 0) cols.sales = -1;   // tanpa kolom Supervisor, kolom Salesman hanya berisi kode
+    res.hilang = cols.hilang;
     table.forEach(function (c, ix) {
-      if (!c || c.length &lt;= cols.leasing || cols.leasing &lt; 0) return;
-      if (!/^\s*\d+\s*$/.test(String(c[0]))) return;
+      if (!c || c.length &lt;= cols.leasing) return;
+      if (!/^\s*\d+\s*$/.test(String(c[cols.no]))) return;
       if (String(c[cols.leasing]).trim().toLowerCase() !== &quot;cash&quot;) return;
-      // Umur dihitung otomatis: tanggal hari ini dikurangi Terima Tanggal BPKB (kolom K), dibulatkan. Kolom Hari, &lt;60Hr, &gt;60Hr, &gt;90Hr di sheet tidak dipakai lagi.
-      var rr = raw &amp;&amp; raw[ix], days = umurAuto(rr &amp;&amp; typeof rr[10] === &quot;number&quot; ? rr[10] : c[10]);
+      // Umur dihitung otomatis: tanggal hari ini dikurangi Terima Tanggal BPKB, dibulatkan. Kolom Hari, &lt;60Hr, &gt;60Hr, &gt;90Hr di sheet tidak dipakai lagi.
+      var rr = raw &amp;&amp; raw[ix], days = umurAuto(rr &amp;&amp; typeof rr[cols.terima] === &quot;number&quot; ? rr[cols.terima] : sel(c, cols.terima));
       var b = &quot;&quot;;
       if (days != null) b = days &gt; 90 ? &quot;gt90&quot; : days &gt;= 60 ? &quot;gt60&quot; : &quot;lt60&quot;;
       // Salesman, Supervisor, Divisi: dari sheet Data (cocok No. BAST). Cadangan bila No. BAST tidak ada di Data / sheet Data tidak terbaca: kolom Salesman + Supervisor di sheet cabang bila masih ada.
       var L = look &amp;&amp; cols.bast &gt; -1 ? look[bastKey(c[cols.bast])] : null;
       var sal = L ? L.sales : (cols.sales &gt; -1 ? cleanVal(cleanName(c[cols.sales])) : &quot;&quot;), spv = L ? L.spv : (cols.spv &gt; -1 ? cleanVal(c[cols.spv]) : &quot;&quot;);
       res.push({
-        c: [c[1], c[2], c[3], c[6], &quot;Cash&quot;, sal, spv].map(function (x) { return String(x == null ? &quot;&quot; : x).trim(); }),
+        c: [sel(c, cols.cust), sel(c, cols.stnk), sel(c, cols.rangka), sel(c, cols.polisi), &quot;Cash&quot;, sal, spv].map(function (x) { return String(x == null ? &quot;&quot; : x).trim(); }),
         divL: L &amp;&amp; L.div ? canonDiv(L.div) : &quot;&quot;,
-        days: days, b: b, blank: String(c[8] == null ? &quot;&quot; : c[8]).trim() === &quot;&quot;,
-        terima: normDate(c[10]),
-        ambil: ambilFn ? ambilFn(ix) : (cols.serah &gt; -1 ? normStamp(c[cols.serah]) : &quot;&quot;),
-        bpkb: String(c[9] == null ? &quot;&quot; : c[9]).trim()
+        days: days, b: b, blank: cols.serahStnk &gt; -1 &amp;&amp; String(sel(c, cols.serahStnk)).trim() === &quot;&quot;,
+        terima: normDate(sel(c, cols.terima)),
+        bpkb: String(sel(c, cols.nomor)).trim()
       });
     });
     return res;
@@ -2643,23 +2671,6 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
   }
 
   /* ---------- baca workbook (xlsx) dari Google Drive ---------- */
-  // Kolom X &quot;Serah Tanggal&quot;: sel tanggal dibaca dari angka aslinya (tidak tergantung format tampilan), sel teks apa adanya
-  function ambilCell(ws, r, col) {
-    if (col == null) col = 23;
-    if (col &lt; 0) return &quot;&quot;;
-    var cell = ws[XLSX.utils.encode_cell({ r: r, c: col })];
-    if (!cell || cell.v === undefined || cell.v === null || cell.v === &quot;&quot;) return &quot;&quot;;
-    var looksDate = /^\s*\d{1,4}[\/.\-]\d{1,2}[\/.\-]\d{1,4}/.test(String(cell.w || &quot;&quot;));
-    if (cell.t === &quot;n&quot; &amp;&amp; ((cell.z &amp;&amp; XLSX.SSF &amp;&amp; XLSX.SSF.is_date(cell.z)) || looksDate) &amp;&amp; XLSX.SSF &amp;&amp; XLSX.SSF.parse_date_code) {
-      var q = XLSX.SSF.parse_date_code(cell.v);
-      return normStamp(pad(q.d) + &quot;/&quot; + pad(q.m) + &quot;/&quot; + q.y + ((q.H || q.M) ? &quot; &quot; + pad(q.H) + &quot;:&quot; + pad(q.M) : &quot;&quot;));
-    }
-    if (cell.v instanceof Date) {
-      return normStamp(pad(cell.v.getDate()) + &quot;/&quot; + pad(cell.v.getMonth() + 1) + &quot;/&quot; + cell.v.getFullYear());
-    }
-    return normStamp(cell.w != null ? cell.w : cell.v);
-  }
-
   function handleWB(wb, ts) {
     var got = {}, marks = {};
     var look = buildLookup(wb.Sheets[&quot;Data&quot;] ? XLSX.utils.sheet_to_json(wb.Sheets[&quot;Data&quot;], { header: 1, raw: false, defval: &quot;&quot; }) : null);
@@ -2668,9 +2679,8 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
       if (!ws) throw { code: &quot;struktur&quot;, message: &#x27;Sheet &quot;&#x27; + d + &#x27;&quot; tidak ditemukan di Google Sheet.&#x27; };
       var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: &quot;&quot;, dateNF: &quot;dd/mm/yyyy&quot; });
       var rawRows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: &quot;&quot; });
-      var r0 = XLSX.utils.decode_range(ws[&quot;!ref&quot;] || &quot;A1&quot;).s.r;
-      var sc = bpkbCols(rows).serah;
-      got[d] = extract(rows, rawRows, function (ix) { return ambilCell(ws, r0 + ix, sc); }, look); marks[d] = findMarker(rows);
+      got[d] = extract(rows, rawRows, look); marks[d] = findMarker(rows);
+      KJ.lapor(&quot;#bar&quot;, &#x27;Sheet &quot;&#x27; + d + &#x27;&quot;&#x27;, got[d].hilang);
     });
     got = assignDivisions(got);
     var prev = perFor(active);
@@ -2743,6 +2753,25 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
   function gvizUrl(name) {
     return &quot;https://docs.google.com/spreadsheets/d/&quot; + FILE_ID + &quot;/gviz/tq?tqx=out:csv&amp;headers=0&amp;sheet=&quot; + encodeURIComponent(name);
   }
+  // Google mengosongkan teks judul pada kolom tanggal / angka bila seluruh sheet dibaca sekaligus.
+  // Karena itu kedua baris judul diambil tersendiri. Bila barisnya pindah, dicari lagi di baris 1-15.
+  var headRow = {};
+  function bacaBaris(d, r) {
+    return fetch(gvizUrl(d) + &quot;&amp;range=A&quot; + r + &quot;:AZ&quot; + r, { cache: &quot;no-store&quot; })
+      .then(function (x) { if (!x.ok) throw new Error(&quot;HTTP &quot; + x.status); return x.text(); })
+      .then(function (t) { if (/^\s*&lt;/.test(t)) throw new Error(&quot;bukan CSV&quot;); return parseCSV(t.replace(/^\uFEFF/, &quot;&quot;))[0] || []; });
+  }
+  function fetchHead(d) {
+    var r = headRow[d] || 5;
+    return Promise.all([bacaBaris(d, r), bacaBaris(d, r + 1)]).then(function (h) {
+      if (isHeader(h[0])) return h;
+      var no = []; for (var i = 1; i &lt;= 16; i++) no.push(i);
+      return Promise.all(no.map(function (i) { return bacaBaris(d, i); })).then(function (all) {
+        for (var i = 0; i &lt; 15; i++) if (isHeader(all[i])) { headRow[d] = i + 1; return [all[i], all[i + 1]]; }
+        throw { code: &quot;struktur&quot;, message: &#x27;Baris judul kolom (&quot;No&quot;, &quot;CustomerNama&quot;) tidak ditemukan di sheet &quot;&#x27; + d + &#x27;&quot;.&#x27; };
+      });
+    });
+  }
   function directOnce() {
     if (inFlight) return Promise.resolve();
     inFlight = true; setLive(&quot;off busy&quot;, &quot;Membaca Google Sheet&quot;, &quot;Mengambil data dari Google Sheets...&quot;);
@@ -2751,16 +2780,21 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
       .then(function (t) { if (/^\s*&lt;/.test(t)) throw new Error(&quot;bukan CSV&quot;); return buildLookup(parseCSV(t.replace(/^\uFEFF/, &quot;&quot;))); })
       .catch(function () { return null; });
     return Promise.all(DIVISIONS.map(function (d) {
-      return fetch(gvizUrl(d), { cache: &quot;no-store&quot; })
-        .then(function (r) { if (!r.ok) throw new Error(&quot;HTTP &quot; + r.status); return r.text(); })
-        .then(function (t) {
+      return Promise.all([fetch(gvizUrl(d), { cache: &quot;no-store&quot; })
+        .then(function (r) { if (!r.ok) throw new Error(&quot;HTTP &quot; + r.status); return r.text(); }), fetchHead(d)])
+        .then(function (hasil) {
+          var t = hasil[0], head = hasil[1];
           if (/^\s*&lt;/.test(t)) throw new Error(&quot;bukan CSV&quot;);
           var rows = parseCSV(t.replace(/^\uFEFF/, &quot;&quot;));
-          return lookP.then(function (look) { return { d: d, rows: extract(rows, null, null, look), mark: findMarker(rows), ok: true }; });
+          return lookP.then(function (look) { 
+            var got = extract(rows, null, look, head);
+            KJ.lapor(&quot;#bar&quot;, &#x27;Sheet &quot;&#x27; + d + &#x27;&quot;&#x27;, got.hilang);
+            return { d: d, rows: got, mark: findMarker(rows), ok: true };
+          });
         })
-        .catch(function () { return { d: d, ok: false }; });
+        .catch(function (e) { return { d: d, ok: false, msg: e &amp;&amp; e.code === &quot;struktur&quot; ? e.message : &quot;&quot; }; });
     })).then(function (results) {
-      var okN = 0, fail = [], okParts = {};
+      var okN = 0, fail = [], struktur = results.map(function (r) { return r.msg || &quot;&quot;; }).filter(Boolean).join(&quot; &quot;), okParts = {};
       results.forEach(function (r) { if (r.ok) okParts[r.d] = r.rows; });
       okParts = assignDivisions(okParts);
       results.forEach(function (r) {
@@ -2771,7 +2805,7 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
       else if (okN &gt; 0) { loaded = true; liveOK = true; renderAll(); setLive(&quot;warn&quot;, &quot;Sinkron sebagian&quot;, &quot;Sebagian data belum bisa dibaca: &quot; + fail.join(&quot;, &quot;) + &quot;.&quot;); }
       else {
         setLive(liveOK ? &quot;warn&quot; : &quot;bad&quot;, liveOK ? &quot;Gagal memperbarui&quot; : &quot;Google Sheet belum bisa dibaca&quot;,
-          &quot;Google Sheet belum bisa dibaca. Pastikan file dibagikan \&quot;Siapa saja yang memiliki link\&quot; dan koneksi internet aktif.&quot; +
+          (struktur || &quot;Google Sheet belum bisa dibaca. Pastikan file dibagikan \&quot;Siapa saja yang memiliki link\&quot; dan koneksi internet aktif.&quot;) +
           (liveOK ? &quot; Data terakhir yang berhasil tetap ditampilkan.&quot; : &quot;&quot;));
       }
       manual = false;
@@ -2818,7 +2852,7 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
 
   /* ---------- tampilan ---------- */
   var COLS = [
-    { t: &quot;Customer Nama&quot;, i: 0 }, { t: &quot;STNK a/n&quot;, i: 1 }, { t: &quot;Nomor BPKB&quot;, i: 10 }, { t: &quot;Terima Tanggal&quot;, i: 11 }, { t: &quot;Serah Tanggal&quot;, i: 12 },
+    { t: &quot;Customer Nama&quot;, i: 0 }, { t: &quot;STNK a/n&quot;, i: 1 }, { t: &quot;Nomor BPKB&quot;, i: 10 }, { t: &quot;Terima Tanggal&quot;, i: 11 },
     { t: &quot;No Polisi&quot;, i: 3 }, { t: &quot;Leasing&quot;, i: 4 }, { t: &quot;Salesman&quot;, i: 5 },
     { t: &quot;Supervisor&quot;, i: 6 }, { t: &quot;Divisi&quot;, i: 7 }, { t: &quot;Umur (hari)&quot;, i: 9 }, { t: &quot;No Rangka&quot;, i: 2 }
   ];
@@ -2938,7 +2972,7 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
     });
   }
 
-  function cellOf(r, col) { return col === 7 ? r.div : col === 10 ? (r.bpkb || &quot;&quot;) : col === 11 ? (r.terima || &quot;&quot;) : col === 12 ? (r.ambil || &quot;&quot;) : col === 9 ? (r.days == null ? &quot;&quot; : r.days) : r.c[col]; }
+  function cellOf(r, col) { return col === 7 ? r.div : col === 10 ? (r.bpkb || &quot;&quot;) : col === 11 ? (r.terima || &quot;&quot;) : col === 9 ? (r.days == null ? &quot;&quot; : r.days) : r.c[col]; }
 
   function supLabel(r) {
     var s = String(r.c[6] || &quot;&quot;).trim();
@@ -2989,11 +3023,11 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
   function filtered() {
     var q = el(&quot;q&quot;).value.trim().toLowerCase();
     var list = rowsOf(active).filter(matchesCard);
-    if (q) list = list.filter(function (r) { return (r.c.join(&quot; &quot;) + &quot; &quot; + r.div + &quot; &quot; + (r.bpkb || &quot;&quot;) + &quot; &quot; + (r.terima || &quot;&quot;) + &quot; &quot; + (r.ambil || &quot;&quot;)).toLowerCase().indexOf(q) !== -1; });
+    if (q) list = list.filter(function (r) { return (r.c.join(&quot; &quot;) + &quot; &quot; + r.div + &quot; &quot; + (r.bpkb || &quot;&quot;) + &quot; &quot; + (r.terima || &quot;&quot;)).toLowerCase().indexOf(q) !== -1; });
     if (sortCol &gt;= 0) {
       var k = sortDir === &quot;asc&quot; ? 1 : -1;
       list = list.slice().sort(function (a, b) {
-        if (sortCol === 11 || sortCol === 12) {
+        if (sortCol === 11) {
           var va = cellOf(a, sortCol), vb = cellOf(b, sortCol);
           if (!va || !vb) return !va &amp;&amp; !vb ? 0 : (!va ? 1 : -1);      // yang kosong selalu di bawah
           var x = dkey(va), y = dkey(vb); return k * (x &lt; y ? -1 : x &gt; y ? 1 : 0);
@@ -3061,7 +3095,7 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
     el(&quot;tbody&quot;).innerHTML = list.map(function (r, i) {
       var c = r.c;
       return &quot;&lt;tr&gt;&lt;td class=&#x27;r&#x27;&gt;&quot; + (i + 1) + &quot;&lt;/td&gt;&lt;td class=&#x27;clip&#x27; title=\&quot;&quot; + esc(c[0]) + &quot;\&quot;&gt;&quot; + esc(c[0]) + &quot;&lt;/td&gt;&lt;td class=&#x27;clip&#x27; title=\&quot;&quot; + esc(c[1]) + &quot;\&quot;&gt;&quot; + esc(c[1]) +
-        &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(r.bpkb || &quot;-&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(r.terima || &quot;-&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(r.ambil || &quot;&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(c[3]) +
+        &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(r.bpkb || &quot;-&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(r.terima || &quot;-&quot;) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(c[3]) +
         &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(c[4]) + &quot;&lt;/td&gt;&lt;td class=&#x27;clip&#x27; title=\&quot;&quot; + esc(c[5]) + &quot;\&quot;&gt;&quot; + esc(c[5]) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(c[6]) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(r.div) +
         &quot;&lt;/td&gt;&lt;td class=&#x27;num&#x27;&gt;&quot; + (r.days == null ? &quot;-&quot; : nf.format(r.days)) + &quot;&lt;/td&gt;&lt;td&gt;&quot; + esc(c[2]) + &quot;&lt;/td&gt;&lt;/tr&gt;&quot;;
     }).join(&quot;&quot;);
@@ -3109,7 +3143,7 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
   el(&quot;q&quot;).addEventListener(&quot;input&quot;, renderAll);
 
   /* ---------- export (tab yang sedang dibuka, sesuai pencarian dan urutan) ---------- */
-  var HEAD = [&quot;No&quot;,&quot;Customer Nama&quot;,&quot;STNK a/n&quot;,&quot;Nomor BPKB&quot;,&quot;Terima Tanggal&quot;,&quot;Serah Tanggal&quot;,&quot;No Polisi&quot;,&quot;Leasing&quot;,&quot;Salesman&quot;,&quot;Supervisor&quot;,&quot;Divisi&quot;,&quot;Umur (hari)&quot;,&quot;No Rangka&quot;];
+  var HEAD = [&quot;No&quot;,&quot;Customer Nama&quot;,&quot;STNK a/n&quot;,&quot;Nomor BPKB&quot;,&quot;Terima Tanggal&quot;,&quot;No Polisi&quot;,&quot;Leasing&quot;,&quot;Salesman&quot;,&quot;Supervisor&quot;,&quot;Divisi&quot;,&quot;Umur (hari)&quot;,&quot;No Rangka&quot;];
   var SUPHEAD = [&quot;No&quot;,&quot;Supervisor&quot;,&quot;Total Unit&quot;,&quot;&lt; 60 hari&quot;,&quot;&gt; 60 hari&quot;,&quot;&gt; 90 hari&quot;,&quot;STNK belum diserahkan&quot;];
   var dlCap = null;
   if (window.claude &amp;&amp; typeof claude.use === &quot;function&quot;) {
@@ -3129,7 +3163,7 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
     }
     return {
       head: HEAD, title: &quot;BPKB Belum Diserahkan (Cash) - &quot; + active + (curSup() ? &quot; - Supervisor &quot; + curSup() : &quot;&quot;), prefix: curSup() ? &quot;bpkb-cash-&quot; + curSup().toLowerCase().replace(/\s+/g, &quot;-&quot;) + &quot;-&quot; : &quot;bpkb-cash-&quot;,
-      rows: filtered().map(function (r, i) { return [i + 1, r.c[0], r.c[1], r.bpkb || &quot;&quot;, r.terima || &quot;&quot;, r.ambil || &quot;&quot;, r.c[3], r.c[4], r.c[5], r.c[6], r.div, r.days == null ? &quot;&quot; : r.days, r.c[2]]; })
+      rows: filtered().map(function (r, i) { return [i + 1, r.c[0], r.c[1], r.bpkb || &quot;&quot;, r.terima || &quot;&quot;, r.c[3], r.c[4], r.c[5], r.c[6], r.div, r.days == null ? &quot;&quot; : r.days, r.c[2]]; })
     };
   }
   function fileBase(prefix) {
@@ -3158,7 +3192,7 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
     var ws = XLSX.utils.aoa_to_sheet([sp.head].concat(sp.rows));
     ws[&quot;!cols&quot;] = sp.numeric
       ? [{ wch: 5 }, { wch: 30 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 22 }]
-      : [{ wch: 5 }, { wch: 32 }, { wch: 32 }, { wch: 18 }, { wch: 14 }, { wch: 16 }, { wch: 14 }, { wch: 8 }, { wch: 28 }, { wch: 18 }, { wch: 14 }, { wch: 12 }, { wch: 20 }];
+      : [{ wch: 5 }, { wch: 32 }, { wch: 32 }, { wch: 18 }, { wch: 14 }, { wch: 14 }, { wch: 8 }, { wch: 28 }, { wch: 18 }, { wch: 14 }, { wch: 12 }, { wch: 20 }];
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, active);
     var buf = XLSX.write(wb, { bookType: &quot;xlsx&quot;, type: &quot;array&quot; });
@@ -3206,20 +3240,24 @@ document.getElementById(&#x27;tabs&#x27;).addEventListener(&#x27;click&#x27;, fu
 &lt;html lang=&quot;id&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
-&lt;meta name=&quot;color-scheme&quot; content=&quot;light&quot;&gt;
-&lt;meta name=&quot;color-scheme&quot; content=&quot;light&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;title&gt;STNK &amp; BPKB Belum Siap Gatsu&lt;/title&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap&quot;&gt;
 &lt;style&gt;
-:root{color-scheme:light;
+:root{
   --bg:#ffffff; --card:#fff; --soft:#f4f5f7; --ink:#1b2330; --ink2:#4a5568; --muted:#8a93a3; --line:#e6e8ec;
   --accent:#2563eb; --accent-soft:#e8eefc; --bar:#6c8fe0;
   --serif:&quot;Fraunces&quot;,&quot;Newsreader&quot;,&quot;Source Serif 4&quot;,Georgia,&quot;Times New Roman&quot;,serif;
   --mono:&quot;JetBrains Mono&quot;,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --c0:#1a9c4a; --c1:#b45309; --c2:#c2410c; --c3:#dc2626; --crit-bg:#fdf1f1; --crit-line:#f5cccc;
   --ok-bg:#e3f4ea; --ok:#176b3a; --warn-bg:#fdf1d6; --warn:#8a5a00; --ser-bg:#fde5d3; --ser:#9a3d00; --bad-bg:#fbdcdc; --bad:#a11d1d;
+}
+@media (prefers-color-scheme:dark){
+ :root{--bg:#10141b; --card:#171d27; --soft:#1c2330; --ink:#e8ecf2; --ink2:#b3bccb; --muted:#8792a5; --line:#2a3240;
+  --accent:#7ea6ff; --accent-soft:#223152; --bar:#5f86e0; --crit-bg:#3a1d1f; --crit-line:#5c2a2c;
+  --c0:#4cd07f; --c1:#f0b04c; --c2:#f58a52; --c3:#ff7b7b;
+  --ok-bg:#16382a; --ok:#7fd8a3; --warn-bg:#3d3216; --warn:#f0c765; --ser-bg:#44291a; --ser:#f5a974; --bad-bg:#491f1f; --bad:#ff9b9b;}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif}
@@ -3336,40 +3374,6 @@ body.locked .wrap{display:none}
 .gbtn:hover{opacity:.92}
 .gbtn:disabled{opacity:.6;cursor:default}
 &lt;/style&gt;
-&lt;style&gt;:root,html,body{color-scheme:light only !important}&lt;/style&gt;
-&lt;style id=&quot;mobile&quot;&gt;
-@media (max-width:600px){
-  .wrap{padding:16px 14px 32px}
-  .top{gap:12px;padding-bottom:14px}
-  .top&gt;div:first-child{flex:1 1 100%;min-width:0}
-  h1{font-size:24px;overflow-wrap:anywhere}
-  .right{flex:1 1 100%;margin-left:0;align-items:flex-start;text-align:left;gap:8px;min-width:0}
-  .sync{flex-wrap:wrap;justify-content:flex-start;gap:8px;width:100%}
-  .live{white-space:normal;font-size:13px;flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
-  .src{font-size:13px;overflow-wrap:anywhere}
-  .refresh{font-size:15px;padding:8px 16px 8px 10px}
-  .tabs{gap:20px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .tab{font-size:17px;white-space:nowrap;flex:0 0 auto}
-  .cabtabs{flex-wrap:nowrap;overflow-x:auto}
-  .pill{flex:0 0 auto;padding:11px 18px;font-size:15px}
-  .sum{gap:12px;margin:16px 0 12px}
-  .hero{padding:20px;min-height:0}
-  .hero .big{font-size:44px;margin:10px 0}
-  .hero .s{font-size:14px}
-  .bk{grid-template-columns:1fr 1fr;gap:10px}
-  .bt{padding:14px}
-  .bt .h{font-size:13.5px}
-  .bt .v{font-size:19px}
-  .bt .c{font-size:12.5px}
-  .lg{font-size:13px}
-  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .filters input{grid-column:1/-1}
-  .filters select,.filters .btn{width:100%}
-  .filters .spacer{display:none}
-  .tw{max-height:65vh}
-  th,td{padding:6px 8px;font-size:12px}
-}
-&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;div class=&quot;wrap&quot;&gt;
@@ -3397,6 +3401,59 @@ body.locked .wrap{display:none}
   &lt;div class=&quot;tw&quot;&gt;&lt;table id=&quot;tbl&quot;&gt;&lt;/table&gt;&lt;/div&gt;
 &lt;/div&gt;
 
+&lt;script&gt;
+/* ===== Pembacaan kolom lewat JUDUL (bukan posisi A, B, C) =====
+   KJ.peta  : cari letak kolom dari judulnya. KJ.lapor : tampilkan / hapus peringatan judul yang tidak ditemukan. */
+window.KJ = (function () {
+  var laporan = {};
+  function n(v) { return String(v == null ? &quot;&quot; : v).replace(/\[merged\]/ig, &quot;&quot;).toLowerCase().replace(/[^a-z0-9]+/g, &quot; &quot;).trim(); }
+  // spec = { kunci: [&quot;Judul utama&quot;, &quot;judul lain yang diterima&quot;] } -&gt; { kunci: nomor kolom atau -1, hilang: [&quot;Judul utama&quot;, ...] }
+  function peta(baris, spec) {
+    var h = (baris || []).map(n), out = { hilang: [] };
+    Object.keys(spec).forEach(function (k) {
+      out[k] = -1;
+      spec[k].some(function (j) { out[k] = h.indexOf(n(j)); return out[k] &gt; -1; });
+      if (out[k] &lt; 0) out.hilang.push(spec[k][0]);
+    });
+    return out;
+  }
+  function cariBaris(rows, judul, maks) {
+    for (var i = 0; i &lt; rows.length &amp;&amp; i &lt; maks; i++) {
+      var h = (rows[i] || []).map(n);
+      if (judul.every(function (alt) { return alt.some(function (j) { return h.indexOf(n(j)) &gt; -1; }); })) return i;
+    }
+    return -1;
+  }
+  function lapor(jangkar, sumber, hilang, catatan) {
+    var L = laporan[jangkar] = laporan[jangkar] || {};
+    var t = [];
+    if (hilang &amp;&amp; hilang.length) t.push(&quot;judul kolom &quot; + hilang.map(function (x) { return &quot;\u201c&quot; + x + &quot;\u201d&quot;; }).join(&quot;, &quot;) + &quot; tidak ditemukan, jadi datanya tidak ditampilkan.&quot;);
+    if (catatan) t.push(catatan);
+    if (t.length) L[sumber] = t.join(&quot; &quot;); else delete L[sumber];
+    var a = document.querySelector(jangkar); if (!a) return;
+    var id = &quot;kjWarn_&quot; + jangkar.replace(/[^a-z0-9]/gi, &quot;&quot;), box = document.getElementById(id), ks = Object.keys(L);
+    if (!box) {
+      if (!ks.length) return;
+      box = document.createElement(&quot;div&quot;); box.id = id; box.setAttribute(&quot;role&quot;, &quot;alert&quot;);
+      box.style.cssText = &quot;margin:12px 0;padding:10px 14px;border:1px solid #f0c36d;border-left:4px solid #b45309;border-radius:8px;background:#fff7e6;color:#7a4300;font-size:13px;line-height:1.5;text-align:left&quot;;
+      a.parentNode.insertBefore(box, a);
+    }
+    box.style.display = ks.length ? &quot;&quot; : &quot;none&quot;;
+    box.textContent = &quot;&quot;;
+    ks.forEach(function (k) {
+      var d = document.createElement(&quot;div&quot;), b = document.createElement(&quot;b&quot;);
+      b.textContent = &quot;\u26a0 &quot; + k + &quot;: &quot;; d.appendChild(b); d.appendChild(document.createTextNode(L[k])); box.appendChild(d);
+    });
+  }
+  // Kolom yang tanpanya angka pasti salah: hentikan pembacaan, data terakhir yang benar tetap dipakai
+  function wajib(m, spec, kunci, sumber) {
+    var h = kunci.filter(function (k) { return m[k] &lt; 0; }).map(function (k) { return &quot;\u201c&quot; + spec[k][0] + &quot;\u201d&quot;; });
+    if (!h.length) return;
+    var e = new Error(&quot;Judul kolom &quot; + h.join(&quot;, &quot;) + &quot; tidak ditemukan di &quot; + sumber + &quot;.&quot;); e.code = &quot;KOLOM_WAJIB&quot;; throw e;
+  }
+  return { n: n, peta: peta, cariBaris: cariBaris, lapor: lapor, wajib: wajib };
+})();
+&lt;/script&gt;
 &lt;script&gt;
 const SOURCES = [{&quot;tab&quot;: &quot;stnk&quot;, &quot;cab&quot;: &quot;Gatsu&quot;, &quot;id&quot;: &quot;1h3sqJ-QNQ2LwurrgYbLhwV5nqqSx9jxPBuqLxIdS1E0&quot;, &quot;sheet&quot;: &quot;Gatsu&quot;, &quot;loaded&quot;: false, &quot;perSalin&quot;: &quot;23-November-2026 19:56&quot;, &quot;perEdit&quot;: &quot;20-November-2026 16:14&quot;, &quot;rows&quot;: [{&quot;no&quot;: &quot;1&quot;, &quot;nama&quot;: &quot;INDRA SAMSUL LUBIS&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM9R1137815&quot;, &quot;bast&quot;: &quot;000081/BAST/PP/07/24&quot;, &quot;polisi&quot;: &quot;BB 1632 JC&quot;, &quot;mohon&quot;: &quot;12/07/2024&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;EDY&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;JOHA=JOHANDA ADE PUTRA SINAGA&quot;, &quot;spv&quot;: &quot;HALIM LUCAS&quot;, &quot;ket&quot;: &quot;PLAT Belum Terima&quot;}, {&quot;no&quot;: &quot;2&quot;, &quot;nama&quot;: &quot;TARRA TARIZA RUZAR&quot;, &quot;type&quot;: &quot;HILUX RANGGA PICK UP 2.0 STANDARD M/T&quot;, &quot;rangka&quot;: &quot;MR0AWAAA2T0843350&quot;, &quot;bast&quot;: &quot;000060/BAST/PP/02/26&quot;, &quot;polisi&quot;: &quot;BL 8166 UC&quot;, &quot;mohon&quot;: &quot;13/02/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RID=RIDWANSYAH&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;STNK Dan PLAT Belum Terima&quot;}, {&quot;no&quot;: &quot;3&quot;, &quot;nama&quot;: &quot;GUSDIANTO&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK142090&quot;, &quot;bast&quot;: &quot;000095/BAST/PP/03/26&quot;, &quot;polisi&quot;: &quot;BL 1476 RC&quot;, &quot;mohon&quot;: &quot;17/03/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;LOLA=LOLA PUTRI PERDANA SAING&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;PLAT Belum Terima&quot;}, {&quot;no&quot;: &quot;4&quot;, &quot;nama&quot;: &quot;FERDY ARMANDA JESAN&quot;, &quot;type&quot;: &quot;HILUX RANGGA PICK UP 2.0 STANDARD M/T&quot;, &quot;rangka&quot;: &quot;MR0AWAAA1T0843646&quot;, &quot;bast&quot;: &quot;000231/BAST/PP/03/26&quot;, &quot;polisi&quot;: &quot;BL 8152 UB&quot;, &quot;mohon&quot;: &quot;31/03/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RID=RIDWANSYAH&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;STNK Belum Terima&quot;}, {&quot;no&quot;: &quot;5&quot;, &quot;nama&quot;: &quot;PT.MAZUMA AGRO INDONESIA&quot;, &quot;type&quot;: &quot;ALPHARD 2.5 HYBRID CVT&quot;, &quot;rangka&quot;: &quot;JTNACAAH2T8016532&quot;, &quot;bast&quot;: &quot;000029/BAST/PP/05/26&quot;, &quot;polisi&quot;: &quot;BK 76 MHB&quot;, &quot;mohon&quot;: &quot;08/05/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;DWIS=DWI SUKRI ULINA SIREGAR SE&quot;, &quot;spv&quot;: &quot;HALIM LUCAS&quot;, &quot;ket&quot;: &quot;Pilih Nopol Belum Selesai&quot;}, {&quot;no&quot;: &quot;6&quot;, &quot;nama&quot;: &quot;JASA GINTING&quot;, &quot;type&quot;: &quot;RUSH 1.5 S A/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FB3JTK120136&quot;, &quot;bast&quot;: &quot;000210/BAST/PP/06/26&quot;, &quot;polisi&quot;: &quot;BB 1539 KD&quot;, &quot;mohon&quot;: &quot;30/06/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;AMRI-F=AMRIN HAKIM LUBIS&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;PLAT Belum Terima&quot;}, {&quot;no&quot;: &quot;7&quot;, &quot;nama&quot;: &quot;DINA NOVITASARI NASUTION&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK146367&quot;, &quot;bast&quot;: &quot;000033/BAST/PP/07/26&quot;, &quot;polisi&quot;: &quot;BB 1606 FG&quot;, &quot;mohon&quot;: &quot;04/07/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ADM&quot;, &quot;sales&quot;: &quot;FARA-F=FARADIL ATRAS&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;STNK Dan PLAT Belum Terima&quot;}, {&quot;no&quot;: &quot;8&quot;, &quot;nama&quot;: &quot;RIZKY RAMADAN HASIBUAN&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK146285&quot;, &quot;bast&quot;: &quot;000062/BAST/PP/07/26&quot;, &quot;polisi&quot;: &quot;BB 1536 KD&quot;, &quot;mohon&quot;: &quot;11/07/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;SAHR-F=MUHAMMAD SAHRUL,SH&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;PLAT Belum Terima&quot;}, {&quot;no&quot;: &quot;9&quot;, &quot;nama&quot;: &quot;SANLY MELISKA&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BY2TJ024005&quot;, &quot;bast&quot;: &quot;000090/BAST/PP/07/26&quot;, &quot;polisi&quot;: &quot;BB 1607 FG&quot;, &quot;mohon&quot;: &quot;17/07/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;PARN-F=AHMAD PARWIS NASUTION&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;STNK Dan PLAT Belum Terima&quot;}, {&quot;no&quot;: &quot;10&quot;, &quot;nama&quot;: &quot;NOPRI HARAHAP&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY4TJ024068&quot;, &quot;bast&quot;: &quot;000155/BAST/PP/07/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;25/07/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;NURP-F=NURDIANSYAH PUTRA&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;Pelwil Proses STNK 4- 6 Bulan&quot;}, {&quot;no&quot;: &quot;11&quot;, &quot;nama&quot;: &quot;SUFRONI SIANTURI&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK147340&quot;, &quot;bast&quot;: &quot;000210/BAST/PP/07/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/07/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;ELFR-F=ELFRIDA REGAR&quot;, &quot;spv&quot;: &quot;HALIM LUCAS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;12&quot;, &quot;nama&quot;: &quot;SUPRIANNUR&quot;, &quot;type&quot;: &quot;CALYA 1.2 G M/T&quot;, &quot;rangka&quot;: &quot;MHKA6GJ6JTJ232413&quot;, &quot;bast&quot;: &quot;000070/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;12/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;LING-F=LINGGA PERDANA LEWIS&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;13&quot;, &quot;nama&quot;: &quot;H WANTAMBAH NASUTION&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT TWO TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA0TJ196698&quot;, &quot;bast&quot;: &quot;000092/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;15/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;FARA-F=FARADIL ATRAS&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;14&quot;, &quot;nama&quot;: &quot;YENNI MAGDALENA SILALAHI&quot;, &quot;type&quot;: &quot;VELOZ 1.5 Q HYBRID CVT MODELLISTA&quot;, &quot;rangka&quot;: &quot;MHFA71BY5T0014493&quot;, &quot;bast&quot;: &quot;000099/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;FM=FRANS SAMUEL PANGADUAN MANURUN&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;15&quot;, &quot;nama&quot;: &quot;RENALDI HADIARTHA SINAMBELA&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT ONE TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA5TJ195319&quot;, &quot;bast&quot;: &quot;000139/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;20/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;NURP-F=NURDIANSYAH PUTRA&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;16&quot;, &quot;nama&quot;: &quot;FANOLO ZEBUA&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK148276&quot;, &quot;bast&quot;: &quot;000188/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;MZUL=MUHAMMAD ZULHAIRI A.MD&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;17&quot;, &quot;nama&quot;: &quot;SAMSUDDIN&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK148177&quot;, &quot;bast&quot;: &quot;000195/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;MUKH=MUKHSIN NASUTION&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;18&quot;, &quot;nama&quot;: &quot;MUSA RAJEKSHAH&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA&quot;, &quot;rangka&quot;: &quot;MHFABBAA2T0480035&quot;, &quot;bast&quot;: &quot;000204/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;28/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;SALIND=SALINDO DOMINGGOS RAJAGUKGUK&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;Pilih No Polisi Bermasalah (Ada Jadi Mobil)&quot;}, {&quot;no&quot;: &quot;19&quot;, &quot;nama&quot;: &quot;SAFARUDDIN ANANDA NASUTION&quot;, &quot;type&quot;: &quot;HIACE PREMIO 2.8 M/T&quot;, &quot;rangka&quot;: &quot;JTF2A9CP1T6014016&quot;, &quot;bast&quot;: &quot;000216/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;28/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;BUANA&quot;, &quot;sales&quot;: &quot;RAIS=RAIS MAULANA&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;20&quot;, &quot;nama&quot;: &quot;TAUFIK A SIMANJUNTAK&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BY9TJ025636&quot;, &quot;bast&quot;: &quot;000227/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;29/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;PINT=PINTA DELIMA BUTARBUTAR&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;21&quot;, &quot;nama&quot;: &quot;MUHAMMAD NUR&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM3T1199928&quot;, &quot;bast&quot;: &quot;000240/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;DICY-F=MUHAMMAD DICKY ANSHORI&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;22&quot;, &quot;nama&quot;: &quot;AHMAD TAHIR HASIBUAN&quot;, &quot;type&quot;: &quot;AVANZA 1.3 E M/T&quot;, &quot;rangka&quot;: &quot;MHKAA1BY3TJ021102&quot;, &quot;bast&quot;: &quot;000249/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;NURN-F=NURDIN NASUTION&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;23&quot;, &quot;nama&quot;: &quot;RAJA MARTUA HASIBUAN&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EMXT1196573&quot;, &quot;bast&quot;: &quot;000251/BAST/PP/08/26&quot;, &quot;polisi&quot;: &quot;BB 1589 KD&quot;, &quot;mohon&quot;: &quot;31/08/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;HERU-F=HERU SETIAWAN SURYA KEMBARA.SE&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;PLAT Belum Terima&quot;}, {&quot;no&quot;: &quot;24&quot;, &quot;nama&quot;: &quot;GERHANI SUN SIANTURI&quot;, &quot;type&quot;: &quot;RUSH 1.5 S A/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FB3JTK123292&quot;, &quot;bast&quot;: &quot;000095/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;14/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;LOLA=LOLA PUTRI PERDANA SAING&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;25&quot;, &quot;nama&quot;: &quot;YUANRI LIMBONG&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA&quot;, &quot;rangka&quot;: &quot;MHFABBAA0T0479983&quot;, &quot;bast&quot;: &quot;000100/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;15/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RAHA=RAHADIAN FITRIANSYAH&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;26&quot;, &quot;nama&quot;: &quot;FITRI RAHMAYANI TAMBUNAN&quot;, &quot;type&quot;: &quot;AGYA 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BC6TJ091274&quot;, &quot;bast&quot;: &quot;000135/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;NURP-F=NURDIANSYAH PUTRA&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;27&quot;, &quot;nama&quot;: &quot;LISNAN HASIBUAN&quot;, &quot;type&quot;: &quot;RUSH 1.5 S A/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FB3JTK123389&quot;, &quot;bast&quot;: &quot;000162/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;21/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;IAN=IAN MARTIN TARIGAN&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;28&quot;, &quot;nama&quot;: &quot;DEDY HIDAYAT SARAGIH&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM9T1198797&quot;, &quot;bast&quot;: &quot;000187/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;23/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;ELW=ELWANDA FARISZ AMMAR&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;29&quot;, &quot;nama&quot;: &quot;DERMAWAN SINAGA&quot;, &quot;type&quot;: &quot;VELOZ 1.5 Q HYBRID CVT MODELLISTA&quot;, &quot;rangka&quot;: &quot;MHFA71BY4T0016753&quot;, &quot;bast&quot;: &quot;000197/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;24/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;BRIM&quot;, &quot;sales&quot;: &quot;HAMZ-F=HAMZAH NAULI DAULAY&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;30&quot;, &quot;nama&quot;: &quot;MUSLIM PANGIHUTAN SIDABUTAR&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EMXT1200122&quot;, &quot;bast&quot;: &quot;000212/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;25/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;RICCA=RICCA ASTIKA&quot;, &quot;spv&quot;: &quot;COUNTER&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;31&quot;, &quot;nama&quot;: &quot;SANGGAM SIAGIAN&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM7T1200028&quot;, &quot;bast&quot;: &quot;000221/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;TEDY-F=TEDY CHOU&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;32&quot;, &quot;nama&quot;: &quot;ELPIDA MANIHURUK&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM8T1199262&quot;, &quot;bast&quot;: &quot;000222/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RUDIK=RUDI KLINSMAN&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;33&quot;, &quot;nama&quot;: &quot;DAMRIN LUBIS&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK149339&quot;, &quot;bast&quot;: &quot;000235/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;28/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;YODE-F=YODE SURYA&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;34&quot;, &quot;nama&quot;: &quot;MHD ANSORI NASUTION&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM5T1197551&quot;, &quot;bast&quot;: &quot;000267/BAST/PP/09/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;30/09/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;HAMF=HAMZAH FANSURI DAULAY&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;35&quot;, &quot;nama&quot;: &quot;DOMINGO&quot;, &quot;type&quot;: &quot;RUSH 1.5 G A/T&quot;, &quot;rangka&quot;: &quot;MHKE8FB2JTK024164&quot;, &quot;bast&quot;: &quot;000026/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;05/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;CFI&quot;, &quot;sales&quot;: &quot;JV=JERVIS CHARLES WONGSO&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;36&quot;, &quot;nama&quot;: &quot;PARLINDUNGAN HASIBUAN&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT TWO TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA0TJ196765&quot;, &quot;bast&quot;: &quot;000051/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;09/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;YAN=YAN RICHARD SIHOMBING&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;37&quot;, &quot;nama&quot;: &quot;FERRY MAULANA ASRIZAL&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT ONE TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA0TJ196782&quot;, &quot;bast&quot;: &quot;000056/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;10/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ADM&quot;, &quot;sales&quot;: &quot;AULR-F=MHD AULIA RIZKI&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;38&quot;, &quot;nama&quot;: &quot;MHD SYAHRONI SIREGAR&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK149342&quot;, &quot;bast&quot;: &quot;000063/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;12/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;NURP-F=NURDIANSYAH PUTRA&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;39&quot;, &quot;nama&quot;: &quot;RIKA AZRIANI&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BY2TJ027843&quot;, &quot;bast&quot;: &quot;000068/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;13/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;DAN-F=DANI ALFAJAR&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;40&quot;, &quot;nama&quot;: &quot;FEBRUARI WARUWU&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK149380&quot;, &quot;bast&quot;: &quot;000071/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;15/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;SEPW-F=SEPITEMA WARUWU&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;41&quot;, &quot;nama&quot;: &quot;ARBAIYAH&quot;, &quot;type&quot;: &quot;CALYA 1.2 G M/T&quot;, &quot;rangka&quot;: &quot;MHKA6GJ6JTJ236225&quot;, &quot;bast&quot;: &quot;000078/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;16/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;ANIT-F=ANITA ST&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;42&quot;, &quot;nama&quot;: &quot;IRVAN AGUSTINUS SITUMORANG&quot;, &quot;type&quot;: &quot;AVANZA 1.3 E M/T&quot;, &quot;rangka&quot;: &quot;MHKAA1BYXTJ022151&quot;, &quot;bast&quot;: &quot;000081/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;17/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;ERIK-F=ERICK MUNANDAR H SINURAT&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;43&quot;, &quot;nama&quot;: &quot;PT.EVRANDO SUKSES BERSAMA&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM7T1197552&quot;, &quot;bast&quot;: &quot;000084/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;BK 1708 ESB&quot;, &quot;mohon&quot;: &quot;17/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;NURN-F=NURDIN NASUTION&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;44&quot;, &quot;nama&quot;: &quot;FERRY AK&quot;, &quot;type&quot;: &quot;VELOZ 1.5 Q HYBRID CVT&quot;, &quot;rangka&quot;: &quot;MHFA71BY2T0019828&quot;, &quot;bast&quot;: &quot;000086/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;19/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;ANDN-F=ANDRIAN PRATAMA&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;45&quot;, &quot;nama&quot;: &quot;M FAISAL&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM0T1204521&quot;, &quot;bast&quot;: &quot;000088/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;19/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RAHA=RAHADIAN FITRIANSYAH&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;46&quot;, &quot;nama&quot;: &quot;ENNI DEWANI MELIALA S PD&quot;, &quot;type&quot;: &quot;RUSH 1.5 S A/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FB3JTK124721&quot;, &quot;bast&quot;: &quot;000097/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;20/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;RIAH-F=RIAN HERFITRA WANDY&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;47&quot;, &quot;nama&quot;: &quot;NICHOLAS HERNANDO&quot;, &quot;type&quot;: &quot;AGYA 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BC4TJ093055&quot;, &quot;bast&quot;: &quot;000098/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;20/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;KKB&quot;, &quot;sales&quot;: &quot;AGUT=AGUSTONO SUSANTO&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;48&quot;, &quot;nama&quot;: &quot;PT.MANDIRI TEKNIK ENGENEERING&quot;, &quot;type&quot;: &quot;VELOZ 1.5 V HYBRID CVT&quot;, &quot;rangka&quot;: &quot;MHFA71BY5T0019693&quot;, &quot;bast&quot;: &quot;000106/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;BK 132 MTE&quot;, &quot;mohon&quot;: &quot;20/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;KKB&quot;, &quot;sales&quot;: &quot;AGUT=AGUSTONO SUSANTO&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;49&quot;, &quot;nama&quot;: &quot;SURYANI&quot;, &quot;type&quot;: &quot;RUSH 1.5 S A/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FB3JTK124726&quot;, &quot;bast&quot;: &quot;000108/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;BK 1477 PBS&quot;, &quot;mohon&quot;: &quot;20/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;FELO-F=FELIX OPELWIN SIMBOLON&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;50&quot;, &quot;nama&quot;: &quot;ROSMI&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY5TJ027805&quot;, &quot;bast&quot;: &quot;000114/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;21/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;MZULK=M.ZULKHAIRI S.PD&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;51&quot;, &quot;nama&quot;: &quot;RAJA PARLUHUTAN HARAHAP&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM1T1197613&quot;, &quot;bast&quot;: &quot;000115/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;21/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RAHA=RAHADIAN FITRIANSYAH&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;52&quot;, &quot;nama&quot;: &quot;DORSINTA ULINA SIBORO&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY4TJ027777&quot;, &quot;bast&quot;: &quot;000122/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MYIF&quot;, &quot;sales&quot;: &quot;HIJ=HIJRIANSYAH NASUTION&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;53&quot;, &quot;nama&quot;: &quot;LIZA MIWANDA&quot;, &quot;type&quot;: &quot;AGYA 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BC6TJ095535&quot;, &quot;bast&quot;: &quot;000123/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;22/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;SALIND=SALINDO DOMINGGOS RAJAGUKGUK&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;54&quot;, &quot;nama&quot;: &quot;KEVIN NATHANIEL SARAGIH&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY9TJ027838&quot;, &quot;bast&quot;: &quot;000127/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;22/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;YODE-F=YODE SURYA&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;55&quot;, &quot;nama&quot;: &quot;PARADUAN SIMANJUNTAK&quot;, &quot;type&quot;: &quot;AVANZA 1.3 E M/T&quot;, &quot;rangka&quot;: &quot;MHKAA1BY5TJ022297&quot;, &quot;bast&quot;: &quot;000131/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;23/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;ILHH-F=ILHAM HALIK BANGUN&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;56&quot;, &quot;nama&quot;: &quot;DEWI SIMAMORA&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA&quot;, &quot;rangka&quot;: &quot;MHFABBAA6T0479972&quot;, &quot;bast&quot;: &quot;000132/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;23/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;HANS-F=HANS BONA PARTOGI PASARIBU&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;57&quot;, &quot;nama&quot;: &quot;AHMAD RIZKI&quot;, &quot;type&quot;: &quot;HILUX DOUBLE CABIN 2.8 V (4X4) A/T&quot;, &quot;rangka&quot;: &quot;MR0HA3AV1T1006417&quot;, &quot;bast&quot;: &quot;000133/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;23/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;NURS=NURSHELLY&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;58&quot;, &quot;nama&quot;: &quot;SITI AMENAH&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM5T1197534&quot;, &quot;bast&quot;: &quot;000136/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;23/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MTF&quot;, &quot;sales&quot;: &quot;SALIND=SALINDO DOMINGGOS RAJAGUKGUK&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;59&quot;, &quot;nama&quot;: &quot;ENDAH WULANDARI SIHOMBING&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EMXT1197528&quot;, &quot;bast&quot;: &quot;000139/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;23/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MTF&quot;, &quot;sales&quot;: &quot;MDWI=MUHAMMAD DWI CHOIRUDDIN&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;60&quot;, &quot;nama&quot;: &quot;FEDRI SAPUTRA MANURUNG&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BYXTJ027797&quot;, &quot;bast&quot;: &quot;000140/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;24/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;SALIND=SALINDO DOMINGGOS RAJAGUKGUK&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;61&quot;, &quot;nama&quot;: &quot;SITI NURDIANA&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY8TJ027846&quot;, &quot;bast&quot;: &quot;000142/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;24/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;LING-F=LINGGA PERDANA LEWIS&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;62&quot;, &quot;nama&quot;: &quot;DYANA MANURUNG&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY3TJ027866&quot;, &quot;bast&quot;: &quot;000144/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;24/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;LOLA=LOLA PUTRI PERDANA SAING&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;63&quot;, &quot;nama&quot;: &quot;PUTRI SYIFA AULIA&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT TWO TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA9TJ200523&quot;, &quot;bast&quot;: &quot;000148/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;24/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;RAMN-F=RAMADHAN&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;64&quot;, &quot;nama&quot;: &quot;SUMIANA&quot;, &quot;type&quot;: &quot;CALYA 1.2 G M/T&quot;, &quot;rangka&quot;: &quot;MHKA6GJ6JTJ237445&quot;, &quot;bast&quot;: &quot;000150/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;MICV-F=MICHAEL VIJAY RAMEN ST&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;65&quot;, &quot;nama&quot;: &quot;JAYA STAR SINAGA&quot;, &quot;type&quot;: &quot;HILUX DOUBLE CABIN 2.8 V (4X4) A/T&quot;, &quot;rangka&quot;: &quot;MR0HA3AV8T1006429&quot;, &quot;bast&quot;: &quot;000151/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;BUANA&quot;, &quot;sales&quot;: &quot;GLS=GLADYS AGNES&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;66&quot;, &quot;nama&quot;: &quot;MUHAMMAD ZIDANE PUTRA PURNAMA&quot;, &quot;type&quot;: &quot;AVANZA 1.3 E M/T&quot;, &quot;rangka&quot;: &quot;MHKAA1BY0TJ022286&quot;, &quot;bast&quot;: &quot;000153/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;MICV-F=MICHAEL VIJAY RAMEN ST&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;67&quot;, &quot;nama&quot;: &quot;LILY&quot;, &quot;type&quot;: &quot;AVANZA 1.3 E CVT&quot;, &quot;rangka&quot;: &quot;MHKAA1BY5TJ024356&quot;, &quot;bast&quot;: &quot;000154/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;KKB&quot;, &quot;sales&quot;: &quot;AGUT=AGUSTONO SUSANTO&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;68&quot;, &quot;nama&quot;: &quot;MHD DAFFA MAULANA&quot;, &quot;type&quot;: &quot;FORTUNER 2.8 VRZ TSS 4X2 A/T&quot;, &quot;rangka&quot;: &quot;MHFAA8GS0T0939620&quot;, &quot;bast&quot;: &quot;000155/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;BUANA&quot;, &quot;sales&quot;: &quot;IRW-F=MHD IRWAN&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;69&quot;, &quot;nama&quot;: &quot;RIKA HEDY ANGGRAINI PRASTIO&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK151249&quot;, &quot;bast&quot;: &quot;000159/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RICC=MUHAMMAD RICCO SYAHPUTRA SITEP&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;70&quot;, &quot;nama&quot;: &quot;ALIF MAJID HASIBUAN&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK151276&quot;, &quot;bast&quot;: &quot;000160/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;MZULK=M.ZULKHAIRI S.PD&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;71&quot;, &quot;nama&quot;: &quot;INDRA TAHIR PULUNGAN&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM2T1199998&quot;, &quot;bast&quot;: &quot;000161/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;CFI&quot;, &quot;sales&quot;: &quot;ALE=ALEX AKBAR&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;72&quot;, &quot;nama&quot;: &quot;ERA RAHMADHANI&quot;, &quot;type&quot;: &quot;CALYA 1.2 G M/T&quot;, &quot;rangka&quot;: &quot;MHKA6GJ6JTJ236922&quot;, &quot;bast&quot;: &quot;000162/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;26/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;LING-F=LINGGA PERDANA LEWIS&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;73&quot;, &quot;nama&quot;: &quot;ELLA SELVIAYA&quot;, &quot;type&quot;: &quot;FORTUNER 2.8 VRZ TSS 4X2 A/T&quot;, &quot;rangka&quot;: &quot;MHFAA8GS1T0939206&quot;, &quot;bast&quot;: &quot;000167/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;27/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MYIF&quot;, &quot;sales&quot;: &quot;SUDR=SUDARSONO&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;74&quot;, &quot;nama&quot;: &quot;KUSWOYO&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK151410&quot;, &quot;bast&quot;: &quot;000168/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;27/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;SRIM=SRI MURNIATI LUBIS&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;75&quot;, &quot;nama&quot;: &quot;ANHAR BUDIMAN&quot;, &quot;type&quot;: &quot;RUSH 1.5 S A/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FB3JTK124923&quot;, &quot;bast&quot;: &quot;000175/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;27/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;NURN-F=NURDIN NASUTION&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;76&quot;, &quot;nama&quot;: &quot;TM AULIA AKBAR&quot;, &quot;type&quot;: &quot;HILUX DOUBLE CABIN 2.8 V (4X4) A/T&quot;, &quot;rangka&quot;: &quot;MR0HA3AV3T1005656&quot;, &quot;bast&quot;: &quot;000180/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;27/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;RICCA=RICCA ASTIKA&quot;, &quot;spv&quot;: &quot;COUNTER&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;77&quot;, &quot;nama&quot;: &quot;PONIRAN&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY9TJ027791&quot;, &quot;bast&quot;: &quot;000183/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;28/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;FARA-F=FARADIL ATRAS&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;78&quot;, &quot;nama&quot;: &quot;DELIANA&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BY7TJ026204&quot;, &quot;bast&quot;: &quot;000188/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;28/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;HAMF=HAMZAH FANSURI DAULAY&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;79&quot;, &quot;nama&quot;: &quot;ERVINA LOIS&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 V HV CVT MODELISTA&quot;, &quot;rangka&quot;: &quot;MHFABAAA4T0059931&quot;, &quot;bast&quot;: &quot;000196/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;29/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;KKB&quot;, &quot;sales&quot;: &quot;AGUT=AGUSTONO SUSANTO&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;80&quot;, &quot;nama&quot;: &quot;ELYDA SUKARTINI SIANTURI&quot;, &quot;type&quot;: &quot;AVANZA 1.3 E M/T&quot;, &quot;rangka&quot;: &quot;MHKAA1BY5TJ022252&quot;, &quot;bast&quot;: &quot;000198/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;29/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;BUANA&quot;, &quot;sales&quot;: &quot;YAN=YAN RICHARD SIHOMBING&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;81&quot;, &quot;nama&quot;: &quot;EVA HAYATI BR SITEPU&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK151215&quot;, &quot;bast&quot;: &quot;000207/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;30/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;HANS-F=HANS BONA PARTOGI PASARIBU&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;82&quot;, &quot;nama&quot;: &quot;RIZKY HUSNAFRI PUTRI&quot;, &quot;type&quot;: &quot;CALYA 1.2 G M/T&quot;, &quot;rangka&quot;: &quot;MHKA6GJ6JTJ237937&quot;, &quot;bast&quot;: &quot;000209/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;30/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;AULR-F=MHD AULIA RIZKI&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;83&quot;, &quot;nama&quot;: &quot;POPPY NATASYA MIRANDA&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM4T1197573&quot;, &quot;bast&quot;: &quot;000210/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;30/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;ADEK=ROSNI&quot;, &quot;spv&quot;: &quot;COUNTER&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;84&quot;, &quot;nama&quot;: &quot;SYUKRON HABIBI&quot;, &quot;type&quot;: &quot;AVANZA 1.3 E M/T&quot;, &quot;rangka&quot;: &quot;MHKAA1BY5TJ022218&quot;, &quot;bast&quot;: &quot;000214/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;30/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;PINT=PINTA DELIMA BUTARBUTAR&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;85&quot;, &quot;nama&quot;: &quot;AHMAD BANGUN HASIBUAN&quot;, &quot;type&quot;: &quot;RUSH 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKE8FA2JTK027344&quot;, &quot;bast&quot;: &quot;000215/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;30/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;NURP-F=NURDIANSYAH PUTRA&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;86&quot;, &quot;nama&quot;: &quot;KASNUR&quot;, &quot;type&quot;: &quot;CALYA 1.2 G M/T&quot;, &quot;rangka&quot;: &quot;MHKA6GJ6JTJ237770&quot;, &quot;bast&quot;: &quot;000216/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;30/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;NURP-F=NURDIANSYAH PUTRA&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;87&quot;, &quot;nama&quot;: &quot;HJ SYOFNI RUSTAM&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 G HV CVT&quot;, &quot;rangka&quot;: &quot;MHFABAAAXT0055690&quot;, &quot;bast&quot;: &quot;000221/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;30/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;ICHS-F=ICHSAN HARTOTO&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;88&quot;, &quot;nama&quot;: &quot;TRI SUGANDA&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY8TJ027734&quot;, &quot;bast&quot;: &quot;000223/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;30/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MYIF&quot;, &quot;sales&quot;: &quot;RICCA=RICCA ASTIKA&quot;, &quot;spv&quot;: &quot;COUNTER&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;89&quot;, &quot;nama&quot;: &quot;SHENNY ANGELINA&quot;, &quot;type&quot;: &quot;AGYA 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BC0TJ096180&quot;, &quot;bast&quot;: &quot;000229/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;JOHAN=JOHAN&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;90&quot;, &quot;nama&quot;: &quot;PRATIWI PAUJIA LESTARI RITONGA&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK151733&quot;, &quot;bast&quot;: &quot;000230/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;TEDY-F=TEDY CHOU&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;91&quot;, &quot;nama&quot;: &quot;DR ASNI&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA&quot;, &quot;rangka&quot;: &quot;MHFABBAA1T0476350&quot;, &quot;bast&quot;: &quot;000231/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;SYAH-F=MUHAMMAD SYAHPUTRA SH&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;92&quot;, &quot;nama&quot;: &quot;MARRINDA NATASYA TARIGAN S ST&quot;, &quot;type&quot;: &quot;AGYA STYLIX 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BC1TJ096043&quot;, &quot;bast&quot;: &quot;000232/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;DAN-F=DANI ALFAJAR&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;93&quot;, &quot;nama&quot;: &quot;MULIADI&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY5TJ029988&quot;, &quot;bast&quot;: &quot;000234/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;BUANA&quot;, &quot;sales&quot;: &quot;ADEK=ROSNI&quot;, &quot;spv&quot;: &quot;COUNTER&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;94&quot;, &quot;nama&quot;: &quot;YASMIN NOVITHAHARAH SUPRIANTO&quot;, &quot;type&quot;: &quot;RAIZE 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BAXTJ183583&quot;, &quot;bast&quot;: &quot;000236/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MYIF&quot;, &quot;sales&quot;: &quot;YAN=YAN RICHARD SIHOMBING&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;95&quot;, &quot;nama&quot;: &quot;LYLY SURYANI&quot;, &quot;type&quot;: &quot;FORTUNER 2.8 VRZ TSS 4X2 A/T&quot;, &quot;rangka&quot;: &quot;MHFAA8GS2T0939604&quot;, &quot;bast&quot;: &quot;000238/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;QEIS-F=MHD QEIS AULIA HIDAYAT&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;96&quot;, &quot;nama&quot;: &quot;SURIATI&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM2T1204603&quot;, &quot;bast&quot;: &quot;000239/BAST/PP/10/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;31/10/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MTF&quot;, &quot;sales&quot;: &quot;SALIND=SALINDO DOMINGGOS RAJAGUKGUK&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;97&quot;, &quot;nama&quot;: &quot;ARTA LASMARIA BR RAMBE&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK151753&quot;, &quot;bast&quot;: &quot;000002/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;02/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;CATU-F=MUHAMMAD CATUR AR RASYID&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;98&quot;, &quot;nama&quot;: &quot;CAHYO SANTOSO&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM4T1197301&quot;, &quot;bast&quot;: &quot;000005/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;02/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;ADEK=ROSNI&quot;, &quot;spv&quot;: &quot;COUNTER&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;99&quot;, &quot;nama&quot;: &quot;EBED BRILYANTA GINTING&quot;, &quot;type&quot;: &quot;RUSH 1.5 S A/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FB3JTK125047&quot;, &quot;bast&quot;: &quot;000007/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;02/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;ICHS-F=ICHSAN HARTOTO&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;100&quot;, &quot;nama&quot;: &quot;MUNZIR&quot;, &quot;type&quot;: &quot;RUSH 1.5 S A/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FB3JTK125015&quot;, &quot;bast&quot;: &quot;000009/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;03/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;SUHN=SUHANDA&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;101&quot;, &quot;nama&quot;: &quot;CHANDRA NAINGGOLAN&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM7T1204600&quot;, &quot;bast&quot;: &quot;000010/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;03/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MUF&quot;, &quot;sales&quot;: &quot;FM=FRANS SAMUEL PANGADUAN MANURUN&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;102&quot;, &quot;nama&quot;: &quot;ANNA TJIAWI&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK151716&quot;, &quot;bast&quot;: &quot;000011/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;03/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;SHERLY=SHERLY&quot;, &quot;spv&quot;: &quot;COUNTER&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;103&quot;, &quot;nama&quot;: &quot;HARIADI&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM9T1197228&quot;, &quot;bast&quot;: &quot;000012/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;03/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;YODE-F=YODE SURYA&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;104&quot;, &quot;nama&quot;: &quot;RIRIN OKTAVIANI&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM4T1197783&quot;, &quot;bast&quot;: &quot;000018/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;04/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;GLS=GLADYS AGNES&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;105&quot;, &quot;nama&quot;: &quot;PT.BFI FINANCE INDONESIA TBK&quot;, &quot;type&quot;: &quot;HILUX RANGGA PICK UP 2.0 STANDARD M/T&quot;, &quot;rangka&quot;: &quot;MR0AWAAA1T0845820&quot;, &quot;bast&quot;: &quot;000019/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;05/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;JOHAN=JOHAN&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;106&quot;, &quot;nama&quot;: &quot;ANDDORA MICHI&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 V HV CVT MODELISTA&quot;, &quot;rangka&quot;: &quot;MHFABAAA3T0060794&quot;, &quot;bast&quot;: &quot;000021/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;06/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;MAYA=MAYA SARI&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;107&quot;, &quot;nama&quot;: &quot;ABDUL KADIR JAILANI PURBA&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BY0TJ027906&quot;, &quot;bast&quot;: &quot;000023/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;06/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;RIVA=RIVAL AZHARI SH&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;108&quot;, &quot;nama&quot;: &quot;ANDRE GUNAWAN&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY7TJ027790&quot;, &quot;bast&quot;: &quot;000025/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;06/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;ANIT-F=ANITA ST&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;109&quot;, &quot;nama&quot;: &quot;GIMIN&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA&quot;, &quot;rangka&quot;: &quot;MHFABBAA1T0486618&quot;, &quot;bast&quot;: &quot;000028/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;06/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;KKB&quot;, &quot;sales&quot;: &quot;AGUT=AGUSTONO SUSANTO&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;110&quot;, &quot;nama&quot;: &quot;NURHAYATI SIANTURI&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM5T1197842&quot;, &quot;bast&quot;: &quot;000029/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;06/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MYIF&quot;, &quot;sales&quot;: &quot;HIJ=HIJRIANSYAH NASUTION&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;111&quot;, &quot;nama&quot;: &quot;RIKA ANJELIA BARUS&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT ONE TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA9TJ200828&quot;, &quot;bast&quot;: &quot;000031/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;07/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;VICK-F=VICKY PERMANA&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;112&quot;, &quot;nama&quot;: &quot;TOGU ANDRIE SIMON PASARIBU DRG&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK152069&quot;, &quot;bast&quot;: &quot;000032/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;07/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;PINT=PINTA DELIMA BUTARBUTAR&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;113&quot;, &quot;nama&quot;: &quot;HERMAN EVENDI&quot;, &quot;type&quot;: &quot;CALYA 1.2 G M/T&quot;, &quot;rangka&quot;: &quot;MHKA6GJ6JTJ238761&quot;, &quot;bast&quot;: &quot;000036/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;09/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;DITA-F=DITA ATIKA DEWI&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;114&quot;, &quot;nama&quot;: &quot;ABRAHAM GERALDI NAPITUPULU&quot;, &quot;type&quot;: &quot;HI ACE COMMUTER M/T&quot;, &quot;rangka&quot;: &quot;JTFST22P3T0056791&quot;, &quot;bast&quot;: &quot;000039/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;09/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;BUANA&quot;, &quot;sales&quot;: &quot;DEVO=DEVO AKBAR&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;115&quot;, &quot;nama&quot;: &quot;HENDRO BOY SITUMORANG&quot;, &quot;type&quot;: &quot;CALYA 1.2 G M/T&quot;, &quot;rangka&quot;: &quot;MHKA6GJ6JTJ238223&quot;, &quot;bast&quot;: &quot;000040/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;09/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;ADRO=ANDRYANTO OMPUSUNGGU&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;116&quot;, &quot;nama&quot;: &quot;NIKMATUL ULFA HARAHAP&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM0T1202039&quot;, &quot;bast&quot;: &quot;000041/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;09/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ADM&quot;, &quot;sales&quot;: &quot;MYUS=MUHAMMAD YUSUF&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;117&quot;, &quot;nama&quot;: &quot;YANTI&quot;, &quot;type&quot;: &quot;VELOZ 1.5 Q HYBRID CVT TSS MODELLISTA&quot;, &quot;rangka&quot;: &quot;MHFA71BY1T0021229&quot;, &quot;bast&quot;: &quot;000042/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;09/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;MARZ=MARZUKI&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;118&quot;, &quot;nama&quot;: &quot;DESI YANTI&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM1T1204608&quot;, &quot;bast&quot;: &quot;000044/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;09/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;NURN=NURDIN NASUTION&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;119&quot;, &quot;nama&quot;: &quot;MAISARAH&quot;, &quot;type&quot;: &quot;AVANZA 1.3 E M/T&quot;, &quot;rangka&quot;: &quot;MHKAA1BY4TJ022209&quot;, &quot;bast&quot;: &quot;000046/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;09/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;SYAH-F=MUHAMMAD SYAHPUTRA SH&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;120&quot;, &quot;nama&quot;: &quot;IVANA&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT TWO TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA4TJ200834&quot;, &quot;bast&quot;: &quot;000047/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;09/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;TOMM=TOMMY RAYANDRA S&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;121&quot;, &quot;nama&quot;: &quot;JULIANNA BR TARIGAN&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM0T1202137&quot;, &quot;bast&quot;: &quot;000055/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;10/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;ABDB=ABDI BASTANTA PERANGIN ANGIN&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;122&quot;, &quot;nama&quot;: &quot;SAKRI&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK151977&quot;, &quot;bast&quot;: &quot;000057/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;10/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;MYUS=MUHAMMAD YUSUF&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;123&quot;, &quot;nama&quot;: &quot;M RORI PRATAMA&quot;, &quot;type&quot;: &quot;RAIZE 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BA6TJ183757&quot;, &quot;bast&quot;: &quot;000059/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;10/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;ADEK=ROSNI&quot;, &quot;spv&quot;: &quot;COUNTER&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;124&quot;, &quot;nama&quot;: &quot;CALVIN PETER SIBURIAN&quot;, &quot;type&quot;: &quot;RAIZE 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BAXTJ183776&quot;, &quot;bast&quot;: &quot;000061/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;10/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MTF&quot;, &quot;sales&quot;: &quot;HERU-F=HERU SETIAWAN SURYA KEMBARA.SE&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;125&quot;, &quot;nama&quot;: &quot;ALPIUS GEE ST&quot;, &quot;type&quot;: &quot;RUSH 1.5 S A/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FB3JTK124423&quot;, &quot;bast&quot;: &quot;000067/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;11/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;PINT=PINTA DELIMA BUTARBUTAR&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;126&quot;, &quot;nama&quot;: &quot;MIKA ELISABET HUTABARAT&quot;, &quot;type&quot;: &quot;FORTUNER 2.8 VRZ TSS 4X2 A/T&quot;, &quot;rangka&quot;: &quot;MHFAA8GS2T0938968&quot;, &quot;bast&quot;: &quot;000068/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;11/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RAHA=RAHADIAN FITRIANSYAH&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;127&quot;, &quot;nama&quot;: &quot;KEVIN PHILIFE BANCIN&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 G HV CVT&quot;, &quot;rangka&quot;: &quot;MHFABAAA7T0058045&quot;, &quot;bast&quot;: &quot;000074/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;12/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;ADEK=ROSNI&quot;, &quot;spv&quot;: &quot;COUNTER&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;128&quot;, &quot;nama&quot;: &quot;MARIA RITONGA&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA&quot;, &quot;rangka&quot;: &quot;MHFABBAA8T0487068&quot;, &quot;bast&quot;: &quot;000078/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;12/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;ELW=ELWANDA FARISZ AMMAR&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;129&quot;, &quot;nama&quot;: &quot;SIAW MEE&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT ONE TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA4TJ202096&quot;, &quot;bast&quot;: &quot;000094/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;16/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;KKB&quot;, &quot;sales&quot;: &quot;DEDY-F=DEDY KURNIAWAN&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;130&quot;, &quot;nama&quot;: &quot;SURIADI&quot;, &quot;type&quot;: &quot;AGYA STYLIX 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BC3TJ098067&quot;, &quot;bast&quot;: &quot;000095/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;16/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;MINR=MINDRA&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;131&quot;, &quot;nama&quot;: &quot;H YUSUF AMIRIL SOLEH&quot;, &quot;type&quot;: &quot;FORTUNER 2.8 VRZ TSS 4X2 A/T&quot;, &quot;rangka&quot;: &quot;MHFAA8GS0T0939715&quot;, &quot;bast&quot;: &quot;000096/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;16/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;MUKH=MUKHSIN NASUTION&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;132&quot;, &quot;nama&quot;: &quot;MUFTI&quot;, &quot;type&quot;: &quot;RUSH 1.5 S A/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FB3JTK124441&quot;, &quot;bast&quot;: &quot;000098/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;16/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;MYUS=MUHAMMAD YUSUF&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;133&quot;, &quot;nama&quot;: &quot;SULAIMAN&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EMXT1204784&quot;, &quot;bast&quot;: &quot;000105/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;16/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;HAMF=HAMZAH FANSURI DAULAY&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;134&quot;, &quot;nama&quot;: &quot;IBRAHIM&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EMXT1204817&quot;, &quot;bast&quot;: &quot;000107/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;16/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;HAMF=HAMZAH FANSURI DAULAY&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;135&quot;, &quot;nama&quot;: &quot;DRA TIEN MEILANI SIREGAR&quot;, &quot;type&quot;: &quot;RUSH 1.5 S M/T GR SPORT&quot;, &quot;rangka&quot;: &quot;MHKE8FA3JTK152247&quot;, &quot;bast&quot;: &quot;000110/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;16/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;SEPW-F=SEPITEMA WARUWU&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;136&quot;, &quot;nama&quot;: &quot;MERIDA SITOMORANG&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM6T1204796&quot;, &quot;bast&quot;: &quot;000112/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;16/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;AMRI=AMRIN HAKIM LUBIS&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;137&quot;, &quot;nama&quot;: &quot;AGUS SALIM&quot;, &quot;type&quot;: &quot;VELOZ 1.5 V HYBRID CVT&quot;, &quot;rangka&quot;: &quot;MHFA71BY4T0021984&quot;, &quot;bast&quot;: &quot;000118/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;17/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;HIJ=HIJRIANSYAH NASUTION&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;138&quot;, &quot;nama&quot;: &quot;PASU GINTING&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM8T1204802&quot;, &quot;bast&quot;: &quot;000120/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;17/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;HAMF=HAMZAH FANSURI DAULAY&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;139&quot;, &quot;nama&quot;: &quot;ERNILA WATI GUCI&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY5TJ031935&quot;, &quot;bast&quot;: &quot;000122/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;17/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;VICK-F=VICKY PERMANA&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;140&quot;, &quot;nama&quot;: &quot;IRNANDA S PD&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BYXTJ032093&quot;, &quot;bast&quot;: &quot;000125/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;17/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MYIF&quot;, &quot;sales&quot;: &quot;RICCA=RICCA ASTIKA&quot;, &quot;spv&quot;: &quot;COUNTER&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;141&quot;, &quot;nama&quot;: &quot;HERMANSYAH NASUTION S PD I&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM1T1204799&quot;, &quot;bast&quot;: &quot;000127/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;17/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;MZULK=M.ZULKHAIRI S.PD&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;142&quot;, &quot;nama&quot;: &quot;YASMINARTI&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G M/T&quot;, &quot;rangka&quot;: &quot;MHKAB1BY0TJ031924&quot;, &quot;bast&quot;: &quot;000128/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;17/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;HERU-F=HERU SETIAWAN SURYA KEMBARA.SE&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;143&quot;, &quot;nama&quot;: &quot;FELIX FERNANDO&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G A/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EMXT1202131&quot;, &quot;bast&quot;: &quot;000131/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;17/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MYIF&quot;, &quot;sales&quot;: &quot;JOHAN=JOHAN&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;144&quot;, &quot;nama&quot;: &quot;JUNAIDI&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BY5TJ032065&quot;, &quot;bast&quot;: &quot;000134/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;17/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;TAUPIQ=MOHD.TAUPIQ&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;145&quot;, &quot;nama&quot;: &quot;LORINA GINTING&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT ONE TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA4TJ202082&quot;, &quot;bast&quot;: &quot;000139/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;17/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;MUKH=MUKHSIN NASUTION&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;146&quot;, &quot;nama&quot;: &quot;YOPI RAMADANI&quot;, &quot;type&quot;: &quot;AVANZA 1.3 E CVT&quot;, &quot;rangka&quot;: &quot;MHKAA1BY2TJ025688&quot;, &quot;bast&quot;: &quot;000141/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MTF&quot;, &quot;sales&quot;: &quot;RAIS=RAIS MAULANA&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;147&quot;, &quot;nama&quot;: &quot;HENDRIK&quot;, &quot;type&quot;: &quot;VELOZ 1.5 V HYBRID CVT&quot;, &quot;rangka&quot;: &quot;MHFA71BY0T0021979&quot;, &quot;bast&quot;: &quot;000143/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;SALIND=SALINDO DOMINGGOS RAJAGUKGUK&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;148&quot;, &quot;nama&quot;: &quot;JULIANA&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT ONE TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA7TJ202075&quot;, &quot;bast&quot;: &quot;000144/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MUF&quot;, &quot;sales&quot;: &quot;AMRI=AMRIN HAKIM LUBIS&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;149&quot;, &quot;nama&quot;: &quot;FITRI DEVIANA ZENDRATO&quot;, &quot;type&quot;: &quot;AGYA 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BC7TJ097794&quot;, &quot;bast&quot;: &quot;000145/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MYIF&quot;, &quot;sales&quot;: &quot;YODE-F=YODE SURYA&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;150&quot;, &quot;nama&quot;: &quot;ACEH RINA ZEBUA SE&quot;, &quot;type&quot;: &quot;VELOZ 1.5 Q HYBRID CVT&quot;, &quot;rangka&quot;: &quot;MHFA71BY7T0022028&quot;, &quot;bast&quot;: &quot;000146/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;AGUR-F=AGUS RAHMAD&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;151&quot;, &quot;nama&quot;: &quot;ROMY SITEPU&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT ONE TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BAXTJ202099&quot;, &quot;bast&quot;: &quot;000147/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;BOY=BOY RICHARD MARTUA&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;152&quot;, &quot;nama&quot;: &quot;AHMAD YAZID&quot;, &quot;type&quot;: &quot;AVANZA 1.3 E CVT&quot;, &quot;rangka&quot;: &quot;MHKAA1BY4TJ025661&quot;, &quot;bast&quot;: &quot;000151/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MTF&quot;, &quot;sales&quot;: &quot;RAIS=RAIS MAULANA&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;153&quot;, &quot;nama&quot;: &quot;ANNISA RAMADHANI S&quot;, &quot;type&quot;: &quot;AGYA STYLIX 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BC7TJ097746&quot;, &quot;bast&quot;: &quot;000154/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RUDIK=RUDI KLINSMAN&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;154&quot;, &quot;nama&quot;: &quot;AMELIA PUTRI&quot;, &quot;type&quot;: &quot;RAIZE 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BA3TJ183702&quot;, &quot;bast&quot;: &quot;000155/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;18/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;LING-F=LINGGA PERDANA LEWIS&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;155&quot;, &quot;nama&quot;: &quot;DARWIN&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EMXT1204798&quot;, &quot;bast&quot;: &quot;000157/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;BK 1982 DAY&quot;, &quot;mohon&quot;: &quot;18/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;AMRI=AMRIN HAKIM LUBIS&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;156&quot;, &quot;nama&quot;: &quot;CHELSEA AURELIA BR GINTING&quot;, &quot;type&quot;: &quot;AGYA STYLIX 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BC9TJ097747&quot;, &quot;bast&quot;: &quot;000168/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;19/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;BOY=BOY RICHARD MARTUA&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;157&quot;, &quot;nama&quot;: &quot;JUNTRA RAHMAN&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM5T1204790&quot;, &quot;bast&quot;: &quot;000169/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;19/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RID=RIDWANSYAH&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;158&quot;, &quot;nama&quot;: &quot;AIDIL PAHMI&quot;, &quot;type&quot;: &quot;HILUX DOUBLE CABIN 2.8 V (4X4) A/T&quot;, &quot;rangka&quot;: &quot;MR0HA3AVXT1007582&quot;, &quot;bast&quot;: &quot;000172/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;20/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;MSYH-F=M SYAHWIL&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;159&quot;, &quot;nama&quot;: &quot;RUDI SALIM&quot;, &quot;type&quot;: &quot;KIJANG INNOVA 2.4 G M/T&quot;, &quot;rangka&quot;: &quot;MHFJB8EM5T1204806&quot;, &quot;bast&quot;: &quot;000174/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;20/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MTF&quot;, &quot;sales&quot;: &quot;ALE=ALEX AKBAR&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;160&quot;, &quot;nama&quot;: &quot;YUSMAWATI&quot;, &quot;type&quot;: &quot;RAIZE 1.0T GR SPORT CVT TWO TONE&quot;, &quot;rangka&quot;: &quot;MHKAA1BA5TJ200678&quot;, &quot;bast&quot;: &quot;000175/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;20/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;RZ-F=RIZKY ARDIAN ST&quot;, &quot;spv&quot;: &quot;TENGKU HARIS&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;161&quot;, &quot;nama&quot;: &quot;ANDREAS PIETER SINAGA&quot;, &quot;type&quot;: &quot;VELOZ 1.5 V HYBRID CVT&quot;, &quot;rangka&quot;: &quot;MHFA71BY2T0021823&quot;, &quot;bast&quot;: &quot;000185/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;20/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;TAF&quot;, &quot;sales&quot;: &quot;TOMM=TOMMY RAYANDRA S&quot;, &quot;spv&quot;: &quot;JHONI WONG&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;162&quot;, &quot;nama&quot;: &quot;PT.GO RENTAL&quot;, &quot;type&quot;: &quot;AVANZA 1.5 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BY7TJ027806&quot;, &quot;bast&quot;: &quot;000187/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;21/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;SALIND=SALINDO DOMINGGOS RAJAGUKGUK&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;163&quot;, &quot;nama&quot;: &quot;RASKAMI CIBRO&quot;, &quot;type&quot;: &quot;RAIZE 1.2 G CVT&quot;, &quot;rangka&quot;: &quot;MHKAB1BA4TJ186768&quot;, &quot;bast&quot;: &quot;000188/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;21/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;RIDH=RIDHO ZUNAIDI&quot;, &quot;spv&quot;: &quot;JIMMY&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;164&quot;, &quot;nama&quot;: &quot;SARTIKA AMALIA&quot;, &quot;type&quot;: &quot;VELOZ 1.5 Q HYBRID CVT&quot;, &quot;rangka&quot;: &quot;MHFA71BY3T0021944&quot;, &quot;bast&quot;: &quot;000192/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;21/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;MTF&quot;, &quot;sales&quot;: &quot;MDWI=MUHAMMAD DWI CHOIRUDDIN&quot;, &quot;spv&quot;: &quot;SOFRI GUNAWAN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;165&quot;, &quot;nama&quot;: &quot;NOVI ANDAYANI DRG&quot;, &quot;type&quot;: &quot;KIJANG INNOVA ZENIX 2.0 Q HV CVT TSS MODELISTA&quot;, &quot;rangka&quot;: &quot;MHFABBAA8T0488821&quot;, &quot;bast&quot;: &quot;000195/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;23/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;Cash&quot;, &quot;sales&quot;: &quot;RID=RIDWANSYAH&quot;, &quot;spv&quot;: &quot;WARIMIN&quot;, &quot;ket&quot;: &quot;&quot;}, {&quot;no&quot;: &quot;166&quot;, &quot;nama&quot;: &quot;SAHAT MARULI TUA HUTAGALUNG&quot;, &quot;type&quot;: &quot;CALYA 1.2 G M/T&quot;, &quot;rangka&quot;: &quot;MHKA6GJ6JTJ238958&quot;, &quot;bast&quot;: &quot;000197/BAST/PP/11/26&quot;, &quot;polisi&quot;: &quot;&quot;, &quot;mohon&quot;: &quot;23/11/2026&quot;, &quot;terima&quot;: &quot;&quot;, &quot;serah&quot;: &quot;&quot;, &quot;biro&quot;: &quot;MICHAEL&quot;, &quot;leasing&quot;: &quot;ACC&quot;, &quot;sales&quot;: &quot;YAN=YAN RICHARD SIHOMBING&quot;, &quot;spv&quot;: &quot;ERWIN LIE&quot;, &quot;ket&quot;: &quot;&quot;}]}, {&quot;tab&quot;: &quot;bpkb&quot;, &quot;cab&quot;: &quot;Gatsu&quot;, &quot;id&quot;: &quot;1ik-B8QCI-bJlf43kb2b_JBo3MlVTrtUZKHFrCrjQGMs&quot;, &quot;sheet&quot;: &quot;Gatsu&quot;, &quot;loaded&quot;: false, &quot;perSalin&quot;: &quot;&quot;, &quot;perEdit&quot;: &quot;&quot;, &quot;rows&quot;: []}];
 const ONLY = &#x27;Gatsu&#x27;;   // kosong = semua cabang; berisi nama cabang = halaman khusus 1 cabang
@@ -3455,23 +3512,24 @@ function parseCSV(text){
   if(cell!==&#x27;&#x27;||row.length){ row.push(cell); rows.push(row); }
   return rows;
 }
+const STNK_KOLOM={no:[&#x27;No&#x27;], stnk:[&#x27;STNK a/n&#x27;], type:[&#x27;Type&#x27;], rangka:[&#x27;NoRangka&#x27;,&#x27;No Rangka&#x27;], bast:[&#x27;No. Bast&#x27;], polisi:[&#x27;No Polisi&#x27;], mohon:[&#x27;Tgl Mohon STNK&#x27;], terima:[&#x27;Terima Tanggal STNK&#x27;], serah:[&#x27;Serah Tanggal STNK&#x27;], biro:[&#x27;Biro Jasa&#x27;], leasing:[&#x27;Leasing&#x27;], sales:[&#x27;Salesman&#x27;], spv:[&#x27;Supervisor&#x27;], ket:[&#x27;Keterangan&#x27;]};
 async function fetchSource(s){
   const base=`https://docs.google.com/spreadsheets/d/${s.id}/gviz/tq?tqx=out:csv&amp;sheet=${encodeURIComponent(s.sheet)}`;
   const ctl=new AbortController(); const to=setTimeout(()=&gt;ctl.abort(),25000);
   try{
     const [a,b]=await Promise.all([
-      fetch(base+&#x27;&amp;range=A7:U999&amp;headers=1&#x27;,{signal:ctl.signal,cache:&#x27;no-store&#x27;}),
+      fetch(base+&#x27;&amp;range=A7:AZ&amp;headers=1&#x27;,{signal:ctl.signal,cache:&#x27;no-store&#x27;}),
       fetch(base+&#x27;&amp;range=A4:A5&amp;headers=0&#x27;,{signal:ctl.signal,cache:&#x27;no-store&#x27;}).catch(()=&gt;null)
     ]);
     if(!a.ok) throw new Error(&#x27;HTTP &#x27;+a.status);
     const grid=parseCSV(await a.text());
-    const hi=grid.findIndex((r,i)=&gt;i&lt;4 &amp;&amp; (r[0]||&#x27;&#x27;).trim()===&#x27;No&#x27;);
-    if(hi&lt;0) throw new Error(&#x27;header tidak ditemukan&#x27;);
-    const idx={}; grid[hi].forEach((h,i)=&gt;idx[h.trim()]=i);
-    if(idx[&#x27;STNK a/n&#x27;]==null||idx[&#x27;Biro Jasa&#x27;]==null) throw new Error(&#x27;kolom tidak sesuai&#x27;);
-    const g=(r,n)=&gt;idx[n]==null?&#x27;&#x27;:(r[idx[n]]||&#x27;&#x27;).trim();
-    const rows=grid.slice(hi+1).map(r=&gt;({no:g(r,&#x27;No&#x27;),nama:g(r,&#x27;STNK a/n&#x27;),type:g(r,&#x27;Type&#x27;),rangka:g(r,&#x27;NoRangka&#x27;),bast:g(r,&#x27;No. Bast&#x27;),polisi:g(r,&#x27;No Polisi&#x27;).replace(/\s+/g,&#x27; &#x27;),
-      mohon:nd(g(r,&#x27;Tgl Mohon STNK&#x27;)),terima:nd(g(r,&#x27;Terima Tanggal STNK&#x27;)),serah:nd(g(r,&#x27;Serah Tanggal STNK&#x27;)),biro:g(r,&#x27;Biro Jasa&#x27;),leasing:g(r,&#x27;Leasing&#x27;),sales:g(r,&#x27;Salesman&#x27;),spv:g(r,&#x27;Supervisor&#x27;),ket:g(r,&#x27;Keterangan&#x27;)}))
+    const hi=grid.findIndex((r,i)=&gt;i&lt;4 &amp;&amp; r.some(x=&gt;KJ.n(x)===&#x27;no&#x27;));
+    const K=KJ.peta(hi&lt;0?[]:grid[hi],STNK_KOLOM), sumber=TABS[s.tab].title+&#x27; &#x27;+s.cab;
+    KJ.lapor(&#x27;#sum&#x27;,sumber,K.hilang,K.stnk&lt;0||K.biro&lt;0?&#x27;Data belum diperbarui, yang tampil adalah data terakhir.&#x27;:&#x27;&#x27;);
+    KJ.wajib(K,STNK_KOLOM,[&#x27;stnk&#x27;,&#x27;biro&#x27;],sumber);
+    const g=(r,k)=&gt;K[k]&lt;0?&#x27;&#x27;:(r[K[k]]||&#x27;&#x27;).trim();
+    const rows=grid.slice(hi+1).map(r=&gt;({no:g(r,&#x27;no&#x27;),nama:g(r,&#x27;stnk&#x27;),type:g(r,&#x27;type&#x27;),rangka:g(r,&#x27;rangka&#x27;),bast:g(r,&#x27;bast&#x27;),polisi:g(r,&#x27;polisi&#x27;).replace(/\s+/g,&#x27; &#x27;),
+      mohon:nd(g(r,&#x27;mohon&#x27;)),terima:nd(g(r,&#x27;terima&#x27;)),serah:nd(g(r,&#x27;serah&#x27;)),biro:g(r,&#x27;biro&#x27;),leasing:g(r,&#x27;leasing&#x27;),sales:g(r,&#x27;sales&#x27;),spv:g(r,&#x27;spv&#x27;),ket:g(r,&#x27;ket&#x27;)}))
       .filter(r=&gt;r.nama||r.rangka);
     let stamps={};
     if(b&amp;&amp;b.ok){ const t=await b.text(); const ps=/Per Salin\s*:\s*([^&quot;\n\r]+)/.exec(t), pe=/Per Edit\s*:\s*([^&quot;\n\r]+)/.exec(t); if(ps) stamps.perSalin=ps[1].trim(); if(pe) stamps.perEdit=pe[1].trim(); }
@@ -3609,10 +3667,8 @@ function startApp(){
   setInterval(()=&gt;{ if(!document.hidden) loadAll(); }, REFRESH_MS);
 }
 
-window.__unlock=function(){};
-function __showErr(m){ var d=document.createElement(&#x27;div&#x27;); d.style.cssText=&#x27;padding:12px;margin:12px;border:1px solid #f5cccc;background:#fdf1f1;color:#a11d1d;font:13px/1.4 monospace;white-space:pre-wrap&#x27;; d.textContent=&#x27;Gagal menampilkan dashboard: &#x27;+m; document.body.insertBefore(d,document.body.firstChild); }
-window.addEventListener(&#x27;error&#x27;,function(e){ __showErr(e.message+&#x27; (baris &#x27;+e.lineno+&#x27;)&#x27;); });
-try{ startApp(); }catch(e){ __showErr(String(e&amp;&amp;e.message||e)); }
+let __started=false;
+window.__unlock=function(){ if(__started) return; __started=true; startApp(); };
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
@@ -3686,8 +3742,8 @@ function sendLoginNotif(nama, pwTyped, loc){
   function load(name) {
     var f = document.getElementById('f-' + name);
     if (f && f.hasAttribute('data-srcdoc')) {
+      if (name === 'stnk') f.addEventListener('load', function () { try { f.contentWindow.__unlock(); } catch (e) {} }, { once: true });
       f.setAttribute('srcdoc', f.getAttribute('data-srcdoc')); f.removeAttribute('data-srcdoc');
-      if (name === 'stnk') { var tries = 0, iv = setInterval(function () { try { if (f.contentWindow && f.contentWindow.__unlock) { f.contentWindow.__unlock(); clearInterval(iv); } } catch (e) {} if (++tries > 100) clearInterval(iv); }, 100); }
     }
   }
   function show(name) {
@@ -3699,7 +3755,7 @@ function sendLoginNotif(nama, pwTyped, loc){
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); }); });
 
-  function unlock() { unlocked = true; window.__gatsuOK = true; gate.classList.add('hidden'); document.body.classList.remove('locked'); load(current); }
+  function unlock() { unlocked = true; gate.classList.add('hidden'); document.body.classList.remove('locked'); load(current); }
   function lock() {
     // kembali ke kondisi terkunci dan buang isi dashboard dari layar
     unlocked = false; location.reload();
