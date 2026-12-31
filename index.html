@@ -62,7 +62,7 @@
 <div id="passwordGate" class="pw-gate">
   <div class="pw-box">
     <div class="pw-co"></div>
-    <div class="pw-title">Gatsu</div>
+    <div class="pw-title">Kacab Gatsu</div>
     <form id="pwForm">
       <div class="pw-field"><input type="text" id="lockName" placeholder="Nama" autocomplete="off" required></div>
       <div class="pw-field"><input type="password" id="pwInput" placeholder="Password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" class="pw-eye" id="pwEye" aria-label="Tampilkan password" title="Tampilkan password"></button></div>
@@ -471,7 +471,7 @@
   .tri-head h2{font-family:var(--serif);font-size:20px;margin:0}
   .tri-head span{color:var(--muted);font-size:13px}
   .tri{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
-  .bcard{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:14px;overflow:hidden;flex:0 1 300px;min-width:0;max-width:100%}
+  .bcard{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:14px;overflow:hidden;flex:1 1 300px;min-width:0;max-width:100%}
   .bc-h{padding:14px 16px 10px}
   .bc-h b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:2px}
   .bc-h small{font-family:var(--mono);color:var(--muted);font-size:12.5px}
@@ -480,7 +480,7 @@
   .bcard td,.bcard th{white-space:normal;overflow-wrap:anywhere}
   .bcard td.num,.bcard th.num{white-space:nowrap;width:1%}
   .bcard th{position:sticky;top:0;background:var(--surface-2);color:var(--muted);font-size:12px;font-weight:500;text-align:left;padding:8px 16px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-  .bcard td:first-child{padding-right:28px}
+  .bcard td:nth-child(2){padding-right:28px}
   .bcard td{padding:8px 16px;border-bottom:1px solid var(--border)}
   .bcard .num{text-align:right;font-family:var(--mono)}
   .bcard tfoot td{font-weight:700;border-bottom:0;position:sticky;bottom:0;background:var(--surface)}
@@ -553,9 +553,6 @@
   .pr-arch-i small{color:var(--muted)}
 
   .tri-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
-  .tri-chips{display:flex;gap:6px;flex-wrap:wrap}
-  .tri-chip{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}
-  .tri-chip.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
   .tri-none{color:var(--muted);padding:10px 0}
   .perdate{font-size:12.5px;color:var(--faint);margin:4px 0 0}
 
@@ -836,6 +833,93 @@ window.KJ = (function () {
     var e = new Error(&quot;Judul kolom &quot; + h.join(&quot;, &quot;) + &quot; tidak ditemukan di &quot; + sumber + &quot;.&quot;); e.code = &quot;KOLOM_WAJIB&quot;; throw e;
   }
   return { n: n, peta: peta, cariBaris: cariBaris, lapor: lapor, wajib: wajib };
+})();
+/* ===== Point penjualan: dibaca dari sheet &quot;Point&quot; (Type, Point, Tanggal Berlaku, Tanggal Akhir) =====
+   Tipe unit di sheet &quot;Data&quot; dicocokkan ke Type yang paling spesifik di sheet &quot;Point&quot;, lalu dipakai baris
+   yang berlaku pada tanggal faktur. Tipe yang tidak ketemu dihitung 0 dan diberi peringatan. */
+window.PT = (function () {
+  var KOLOM = { type: [&#x27;Type&#x27;, &#x27;Tipe&#x27;], point: [&#x27;Point&#x27;, &#x27;Poin&#x27;], mulai: [&#x27;Tanggal Berlaku&#x27;], akhir: [&#x27;Tanggal Akhir&#x27;] };
+  var BUANG = { KIJANG: 1, TOYOTA: 1, ALL: 1, NEW: 1, COROLLA: 1 };
+  var daftar = [], cache = {};
+  function kata(s) {
+    s = &#x27; &#x27; + String(s == null ? &#x27;&#x27; : s).toUpperCase().replace(/[^A-Z0-9.]+/g, &#x27; &#x27;).trim() + &#x27; &#x27;;
+    s = s.replace(/ LAND CRUISER /g, &#x27; LANDCRUISER &#x27;).replace(/ HI ACE /g, &#x27; HIACE &#x27;).replace(/ C HR /g, &#x27; CHR &#x27;).replace(/ VALLFIRE /g, &#x27; VELLFIRE &#x27;)
+      .replace(/ (DOUBLE|D) (CABIN|CAB) /g, &#x27; DCAB &#x27;).replace(/ (SINGLE|S) (CABIN|CAB) /g, &#x27; SCAB &#x27;).replace(/ (EXTRA|C) (CABIN|CAB) /g, &#x27; CCAB &#x27;).replace(/ HV /g, &#x27; HYBRID &#x27;);
+    var k = s.trim().split(/\s+/).filter(Boolean);
+    var b = k.filter(function (x) { return !BUANG[x]; });
+    return b.length ? b : k;
+  }
+  // tanggal -&gt; angka yyyymmdd; kosong = null; tidak terbaca = NaN
+  function tgl(v, mdy) {
+    v = String(v == null ? &#x27;&#x27; : v).trim(); var m;
+    if (!v || v === &#x27;-&#x27;) return null;
+    if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(v))) return +m[1] * 10000 + +m[2] * 100 + +m[3];
+    if ((m = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/.exec(v))) return +m[3] * 10000 + +m[mdy ? 1 : 2] * 100 + +m[mdy ? 2 : 1];
+    return NaN;
+  }
+  function pakai(rows) {
+    var h = KJ.cariBaris(rows, [KOLOM.type, KOLOM.point], 20);
+    if (h &lt; 0) return null;
+    var c = KJ.peta(rows[h], KOLOM), out = [], rusak = [];
+    var isi = rows.slice(h + 1).filter(function (r) { return r &amp;&amp; String(r[c.type] || &#x27;&#x27;).trim(); });
+    var semua = []; isi.forEach(function (r) { [c.mulai, c.akhir].forEach(function (k) { if (k &gt; -1) semua.push(String(r[k] || &#x27;&#x27;)); }); });
+    var mdy = semua.some(function (v) { return /^\d{1,2}\/(1[3-9]|2\d|3[01])\//.test(v); }) &amp;&amp; !semua.some(function (v) { return /^(1[3-9]|2\d|3[01])\//.test(v); });
+    isi.forEach(function (r) {
+      var teks = String(r[c.point] == null ? &#x27;&#x27; : r[c.point]).trim(), p = teks === &#x27;&#x27; ? NaN : Number(teks.replace(&#x27;,&#x27;, &#x27;.&#x27;));
+      var a = c.mulai &lt; 0 ? null : tgl(r[c.mulai], mdy), z = c.akhir &lt; 0 ? null : tgl(r[c.akhir], mdy);
+      if (isNaN(p) || a !== a || z !== z) { rusak.push(String(r[c.type]).trim()); return; }
+      out.push({ nama: String(r[c.type]).trim(), k: kata(r[c.type]), p: p, a: a, z: z });
+    });
+    if (!out.length) return null;
+    daftar = out; cache = {};
+    return { hilang: c.hilang, rusak: rusak };
+  }
+  function cocok(type) {
+    if (cache[type]) return cache[type];
+    var t = kata(type), ada = {}, maks = 0, hasil = [];
+    t.forEach(function (x) { ada[x] = 1; });
+    daftar.forEach(function (d) {
+      if (d.k[0] !== t[0] || !d.k.every(function (x) { return ada[x]; })) return;
+      if (d.k.length &gt; maks) { maks = d.k.length; hasil = []; }
+      if (d.k.length === maks) hasil.push(d);
+    });
+    return (cache[type] = hasil);
+  }
+  // tanggal: Date atau &quot;yyyy-mm-dd&quot;. Hasil: angka point, atau null bila tidak ada aturan yang berlaku
+  function cari(type, tanggal) {
+    var n = tanggal instanceof Date ? tanggal.getFullYear() * 10000 + (tanggal.getMonth() + 1) * 100 + tanggal.getDate() : tgl(tanggal), pilih = null;
+    cocok(String(type == null ? &#x27;&#x27; : type)).forEach(function (d) {
+      if ((d.a != null &amp;&amp; n &lt; d.a) || (d.z != null &amp;&amp; n &gt; d.z)) return;
+      if (!pilih || (d.a || 0) &gt;= (pilih.a || 0)) pilih = d;
+    });
+    return pilih ? pilih.p : null;
+  }
+  function nilai(type, tanggal) { return cari(type, tanggal) || 0; }
+  function teks(n) { return n == null ? &#x27;\u2013&#x27; : n.toLocaleString(&#x27;id-ID&#x27;); }
+  function periksa(jangkar, list) { // list: [{type, tanggal}]
+    var x = {}; list.forEach(function (r) { if (cari(r.type, r.tanggal) == null) { var k = r.type || &#x27;(tipe kosong)&#x27;; x[k] = (x[k] || 0) + 1; } });
+    var ks = Object.keys(x);
+    KJ.lapor(jangkar, &#x27;Point belum lengkap&#x27;, [], ks.length ? &#x27;tipe berikut tidak punya point yang berlaku di sheet &quot;Point&quot;, jadi dihitung 0: &#x27; + ks.slice(0, 8).map(function (k) { return k + &#x27; (&#x27; + x[k] + &#x27; unit)&#x27;; }).join(&#x27;, &#x27;) + (ks.length &gt; 8 ? &#x27;, dan &#x27; + (ks.length - 8) + &#x27; tipe lain&#x27; : &#x27;&#x27;) + &#x27;.&#x27; : &#x27;&#x27;);
+  }
+  var SUMBER = [&#x27;1&#x27;, &#x27;0&#x27;].map(function (h) { return &#x27;https://docs.google.com/spreadsheets/d/1ul2WqwEb4X66Q6CYdycNvtyaLu08axFkZL75FI-qdmM/gviz/tq?tqx=out:csv&amp;sheet=Point&amp;headers=&#x27; + h; })
+    .concat(&#x27;https://docs.google.com/spreadsheets/d/e/2PACX-1vQ8rWnYng7TGqvAMl7aryX7yZE7hQnzwF3Urqwu1t8bPq9AFJBXPfqaGmUzTk08Nw91e6mQGV6kbc2J/pub?gid=1731132238&amp;single=true&amp;output=csv&#x27;);
+  var terakhir = &#x27;data 31 Desember 2026&#x27;;
+  async function muat(jangkar, parse) {
+    for (var i = 0; i &lt; SUMBER.length; i++) {
+      try {
+        var res = await fetch(SUMBER[i], { cache: &#x27;no-store&#x27; }); if (!res.ok) continue;
+        var t = await res.text(); if (/^\s*&lt;/.test(t)) continue;
+        var h = pakai(parse(t.replace(/^\ufeff/, &#x27;&#x27;)));
+        if (!h) continue;
+        terakhir = &#x27;data yang terakhir berhasil dibaca&#x27;;
+        KJ.lapor(jangkar, &#x27;Sheet &quot;Point&quot;&#x27;, h.hilang, h.rusak.length ? &#x27;point atau tanggal tidak terbaca untuk: &#x27; + h.rusak.join(&#x27;, &#x27;) + &#x27;.&#x27; : &#x27;&#x27;);
+        return;
+      } catch (e) { console.warn(&#x27;sheet Point belum terbaca&#x27;, e); }
+    }
+    KJ.lapor(jangkar, &#x27;Sheet &quot;Point&quot;&#x27;, [], &#x27;tidak bisa dibaca (pastikan ada kolom Type dan Point), jadi point dihitung memakai &#x27; + terakhir + &#x27;.&#x27;);
+  }
+  pakai([[&quot;No&quot;, &quot;Type&quot;, &quot;Point&quot;, &quot;Tanggal Berlaku&quot;, &quot;Tanggal Akhir&quot;], [&quot;1&quot;, &quot;AGYA&quot;, &quot;6&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;2&quot;, &quot;AGYA GR&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;3&quot;, &quot;AGYA STYLIX&quot;, &quot;6&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;4&quot;, &quot;ALTIS&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;5&quot;, &quot;ALPHARD&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;6&quot;, &quot;ALPHARD HYBRID&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;7&quot;, &quot;AVANZA&quot;, &quot;6&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;8&quot;, &quot;BZ4X&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;9&quot;, &quot;CALYA&quot;, &quot;6&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;10&quot;, &quot;CAMRY&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;11&quot;, &quot;CAMRY HYBRID&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;12&quot;, &quot;C-HR&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;13&quot;, &quot;C-HR HYBRID&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;14&quot;, &quot;FORTUNER&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;15&quot;, &quot;FORTUNER 4X2&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;16&quot;, &quot;FORTUNER 4X4&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;17&quot;, &quot;FT86&quot;, &quot;0&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;18&quot;, &quot;GR YARIS&quot;, &quot;0&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;19&quot;, &quot;HI ACE&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;20&quot;, &quot;HI ACE PREMIO&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;21&quot;, &quot;HILUX C-CAB&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;22&quot;, &quot;HILUX D-CAB&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;23&quot;, &quot;HILUX RANGGA&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;24&quot;, &quot;HILUX S-CAB&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;25&quot;, &quot;HILUX S-CAB 4X4&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;26&quot;, &quot;PRIUS&quot;, &quot;0&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;27&quot;, &quot;RAIZE&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;28&quot;, &quot;RUSH&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;29&quot;, &quot;SIENTA&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;30&quot;, &quot;SUPRA&quot;, &quot;0&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;31&quot;, &quot;VALLFIRE&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;32&quot;, &quot;VELOZ HYBRID&quot;, &quot;6&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;33&quot;, &quot;VIOS&quot;, &quot;15&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;34&quot;, &quot;VOXY&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;35&quot;, &quot;YARIS&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;36&quot;, &quot;YARIS CROSS&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;37&quot;, &quot;YARIS CROSS HYBRID&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;38&quot;, &quot;INNOVA ZENIX&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;39&quot;, &quot;INNOVA&quot;, &quot;10&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;40&quot;, &quot;LANDCRUISER 200&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;41&quot;, &quot;LANDCRUISER 300&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;42&quot;, &quot;LANDCRUISER 70&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;43&quot;, &quot;LAND CRUISER FJ&quot;, &quot;20&quot;, &quot;01/01/2024&quot;, &quot;&quot;], [&quot;44&quot;, &quot;VELOZ&quot;, &quot;6&quot;, &quot;01/01/2024&quot;, &quot;&quot;]]);
+  return { muat: muat, cari: cari, nilai: nilai, teks: teks, periksa: periksa, pakai: pakai, cocok: cocok };
 })();
 &lt;/script&gt;
 &lt;script&gt;
@@ -1625,65 +1709,73 @@ const monName = (m, full) =&gt; { const n = BLN[+m.slice(5) - 1]; return full ? 
 function periodLabel() { const M = months(); return monName(M[0]) + &#x27;\u2013&#x27; + monName(M[2]) + &#x27; &#x27; + M[2].slice(0, 4); }
 const inPeriod = r =&gt; months().includes((r.tanggal || &#x27;&#x27;).slice(0, 7));
 
-function monthsN(n) {
-  const a = [];
-  for (let i = n - 1; i &gt;= 0; i--) {
-    const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
-    a.push(d.getFullYear() + &#x27;-&#x27; + String(d.getMonth() + 1).padStart(2, &#x27;0&#x27;));
-  }
-  return a;
-}
+/* Pilihan laporan per tab: jenis laporan, Tahun, Dari bulan, s/d bulan (susunan sama dengan dashboard OM).
+   Tahun hanya tahun berjalan dan 1 tahun sebelumnya, mengikuti tanggal hari ini. */
 const triState = {}, triDefs = {};
-const shortMon = m =&gt; monName(m) + &#x27; &#x27; + m.slice(2, 4);
-function rangeLabel(M, sel) {
-  if (!sel.length) return &#x27;belum ada bulan dipilih&#x27;;
-  if (sel.length === 1) return monName(sel[0], true) + &#x27; &#x27; + sel[0].slice(0, 4);
-  const idx = sel.map(m =&gt; M.indexOf(m));
-  if (idx.every((v, i) =&gt; i === 0 || v === idx[i - 1] + 1)) {
-    const a = sel[0], z = sel[sel.length - 1];
-    return monName(a) + (a.slice(0, 4) !== z.slice(0, 4) ? &#x27; &#x27; + a.slice(0, 4) : &#x27;&#x27;) + &#x27;\u2013&#x27; + monName(z) + &#x27; &#x27; + z.slice(0, 4);
+const TRI_POINT = { triSupervisor: &#x27;Point per Supervisor&#x27;, triSales: &#x27;Point per Salesman&#x27; }; // tab yang punya Laporan Point
+const triAkhir = y =&gt; { const n = new Date(); return y === n.getFullYear() ? n.getMonth() : 11; }; // bulan terakhir yang bisa dipilih
+// b = 11 berarti &quot;s/d akhir tahun&quot;; pada tahun berjalan, isinya sampai bulan ini
+function triNama(y, a, b) {
+  if (a === 0 &amp;&amp; b === 11) return &#x27;Tahun &#x27; + y;
+  b = Math.max(a, Math.min(b, triAkhir(y)));
+  return BLN[a] + (b &gt; a ? &#x27;\u2013&#x27; + BLN[b] : &#x27;&#x27;) + &#x27; &#x27; + y;
+}
+function triRapikan(id) {
+  const st = triState[id] || (triState[id] = { mode: &#x27;bulan&#x27;, y: 0, a: 0, b: 0, dipilih: false }), yNow = new Date().getFullYear();
+  if (!st.dipilih) { // awal: 3 bulan terakhir yang ada datanya, dalam tahun yang sama
+    const kini = new Date(), batas = `${yNow}-${String(kini.getMonth() + 1).padStart(2, &#x27;0&#x27;)}`;
+    let t = &#x27;&#x27;; SALES.forEach(r =&gt; { const m = r.tanggal.slice(0, 7); if (r.divisi === TARGET_DIVISI &amp;&amp; m &gt; t &amp;&amp; m &lt;= batas) t = m; });
+    if (!t || +t.slice(0, 4) &lt; yNow - 1) t = batas;
+    st.y = +t.slice(0, 4); st.b = +t.slice(5) - 1; st.a = Math.max(0, st.b - 2);
   }
-  return sel.map(shortMon).join(&#x27;, &#x27;);
+  if (st.y !== yNow &amp;&amp; st.y !== yNow - 1) st.y = yNow;
+  st.a = Math.min(st.a, triAkhir(st.y)); st.b = Math.max(st.a, st.b);
+  return st;
 }
 
 function renderTri(elId, title, keyFn, colLabel) {
   triDefs[elId] = [title, keyFn, colLabel];
-  const st = triState[elId] || (triState[elId] = { n: 3, off: new Set() });
-  const M = monthsN(st.n), sel = M.filter(m =&gt; !st.off.has(m));
+  const st = triRapikan(elId), pt = st.mode === &#x27;point&#x27;, yNow = new Date().getFullYear(), akhir = triAkhir(st.y);
   const col = (CAB.find(c =&gt; c[0] === TARGET_DIVISI) || [0, &#x27;#2F4FD0&#x27;])[1];
-  let h = `&lt;div class=&quot;tri-head&quot;&gt;&lt;h2&gt;${title}&lt;/h2&gt;&lt;span&gt;${rangeLabel(M, sel)}&lt;/span&gt;&lt;span&gt;&amp;middot; ${TARGET_DIVISI}&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;tri-bar&quot;&gt;&lt;select class=&quot;select-filter&quot; data-e=&quot;${elId}&quot; title=&quot;Rentang bulan&quot;&gt;${[3, 6].map(n =&gt; `&lt;option value=&quot;${n}&quot;${n === st.n ? &#x27; selected&#x27; : &#x27;&#x27;}&gt;${n} bulan berjalan&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;
-    &lt;div class=&quot;tri-chips&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;tri-chip${st.off.size ? &#x27;&#x27; : &#x27; on&#x27;}&quot; data-m=&quot;*&quot;&gt;Semua&lt;/button&gt;${M.map(m =&gt; `&lt;button type=&quot;button&quot; class=&quot;tri-chip${st.off.has(m) ? &#x27;&#x27; : &#x27; on&#x27;}&quot; data-m=&quot;${m}&quot;&gt;${shortMon(m)}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;tri&quot;&gt;`;
-  sel.forEach(m =&gt; {
-    const items = SALES.filter(r =&gt; r.divisi === TARGET_DIVISI &amp;&amp; r.tanggal.slice(0, 7) === m);
-    const map = new Map();
-    items.forEach(r =&gt; { const k = keyFn(r) || &#x27;-&#x27;; map.set(k, (map.get(k) || 0) + 1); });
-    const rows = [...map.entries()].sort((a, b) =&gt; b[1] - a[1] || a[0].localeCompare(b[0]));
+  const pilih = (k, label, list, v) =&gt; `&lt;select class=&quot;select-filter&quot; data-p=&quot;${k}&quot; aria-label=&quot;${label}&quot;&gt;${list.map(o =&gt; `&lt;option value=&quot;${o[0]}&quot;${String(o[0]) === String(v) ? &#x27; selected&#x27; : &#x27;&#x27;}&gt;${o[1]}&lt;/option&gt;`).join(&#x27;&#x27;)}&lt;/select&gt;`;
+  const bulan = BLN.slice(0, akhir + 1).map((n, i) =&gt; [i, n]);
+  // Laporan Bulanan = satu kartu per bulan; Laporan Tahunan / Point = satu kartu untuk seluruh rentang
+  const kelompok = [];
+  if (st.mode === &#x27;bulan&#x27;) for (let i = st.a; i &lt;= Math.min(st.b, akhir); i++) kelompok.push([i, i]); else kelompok.push([st.a, st.b]);
+  let h = `&lt;div class=&quot;tri-head&quot;&gt;&lt;h2&gt;${pt ? TRI_POINT[elId] : title}&lt;/h2&gt;&lt;span&gt;${triNama(st.y, st.a, st.b)}&lt;/span&gt;&lt;span&gt;&amp;middot; ${TARGET_DIVISI}&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;tri-bar&quot;&gt;${pilih(&#x27;mode&#x27;, &#x27;Jenis laporan&#x27;, [[&#x27;bulan&#x27;, &#x27;Laporan Bulanan&#x27;], [&#x27;tahunan&#x27;, &#x27;Laporan Tahunan&#x27;]].concat(TRI_POINT[elId] ? [[&#x27;point&#x27;, &#x27;Laporan Point&#x27;]] : []), st.mode)}${pilih(&#x27;y&#x27;, &#x27;Tahun&#x27;, [[yNow, &#x27;Tahun &#x27; + yNow], [yNow - 1, &#x27;Tahun &#x27; + (yNow - 1)]], st.y)}${pilih(&#x27;a&#x27;, &#x27;Dari bulan&#x27;, bulan.map(([i, n]) =&gt; [i, &#x27;Dari &#x27; + n]), st.a)}${pilih(&#x27;b&#x27;, &#x27;Sampai bulan&#x27;, bulan.filter(([i]) =&gt; i &lt; 11).map(([i, n]) =&gt; [i, &#x27;s/d &#x27; + n]).concat([[11, &#x27;s/d akhir tahun&#x27;]]), st.b)}&lt;/div&gt;
+    ${pt ? &#x27;&lt;p class=&quot;tri-none&quot;&gt;Point dihitung per unit menurut tipe dan tanggal penjualan, dibaca dari sheet Point.&lt;/p&gt;&#x27; : &#x27;&#x27;}&lt;div class=&quot;tri&quot;&gt;`;
+  kelompok.forEach(([a, b]) =&gt; {
+    const items = SALES.filter(r =&gt; r.divisi === TARGET_DIVISI &amp;&amp; +r.tanggal.slice(0, 4) === st.y &amp;&amp; +r.tanggal.slice(5, 7) &gt; a &amp;&amp; +r.tanggal.slice(5, 7) &lt;= b + 1);
+    const map = new Map(); let totalPoin = 0;
+    items.forEach(r =&gt; { const k = keyFn(r) || &#x27;-&#x27;, o = map.get(k) || [k, 0, 0], p = pt ? PT.nilai(r.namabrg, r.tanggal) : 0; o[1]++; o[2] += p; totalPoin += p; map.set(k, o); });
+    const rows = [...map.values()].sort((x, z) =&gt; (pt ? z[2] - x[2] : 0) || z[1] - x[1] || x[0].localeCompare(z[0]));
+    const sel = (n, p) =&gt; `&lt;td class=&quot;num&quot;&gt;${PT.teks(n)}&lt;/td&gt;${pt ? `&lt;td class=&quot;num&quot;&gt;${PT.teks(p)}&lt;/td&gt;` : &#x27;&#x27;}`;
     h += `&lt;div class=&quot;bcard&quot; style=&quot;--c:${col}&quot;&gt;
-      &lt;div class=&quot;bc-h&quot;&gt;&lt;b&gt;${TARGET_DIVISI}&lt;/b&gt;&lt;small&gt;${items.length} unit &amp;middot; ${monName(m, true)} ${m.slice(0, 4)}&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;bc-h&quot;&gt;&lt;b&gt;${TARGET_DIVISI}&lt;/b&gt;&lt;small&gt;${PT.teks(items.length)} unit &amp;middot; ${pt ? PT.teks(totalPoin) + &#x27; point &amp;middot; &#x27; : &#x27;&#x27;}${triNama(st.y, a, b)}&lt;/small&gt;&lt;/div&gt;
       &lt;div class=&quot;bc-body&quot;&gt;&lt;table&gt;
-        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;${colLabel}&lt;/th&gt;&lt;th class=&quot;num&quot;&gt;Unit&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-        &lt;tbody&gt;${rows.map(([k, n]) =&gt; `&lt;tr&gt;&lt;td&gt;${esc(k === &#x27;Cash&#x27; ? &#x27;Cash (Tunai)&#x27; : k)}&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;${n}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;) || &#x27;&lt;tr&gt;&lt;td colspan=&quot;2&quot; class=&quot;z&quot;&gt;Belum ada data&lt;/td&gt;&lt;/tr&gt;&#x27;}&lt;/tbody&gt;
-        &lt;tfoot&gt;&lt;tr&gt;&lt;td&gt;Total&lt;/td&gt;&lt;td class=&quot;num&quot;&gt;${items.length}&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th class=&quot;num&quot;&gt;No&lt;/th&gt;&lt;th&gt;${colLabel}&lt;/th&gt;&lt;th class=&quot;num&quot;&gt;Unit&lt;/th&gt;${pt ? &#x27;&lt;th class=&quot;num&quot;&gt;Point&lt;/th&gt;&#x27; : &#x27;&#x27;}&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;${rows.map(([k, n, p], i) =&gt; `&lt;tr&gt;&lt;td class=&quot;num&quot;&gt;${i + 1}&lt;/td&gt;&lt;td&gt;${esc(k === &#x27;Cash&#x27; ? &#x27;Cash (Tunai)&#x27; : k)}&lt;/td&gt;${sel(n, p)}&lt;/tr&gt;`).join(&#x27;&#x27;) || `&lt;tr&gt;&lt;td colspan=&quot;${pt ? 4 : 3}&quot; class=&quot;z&quot;&gt;Belum ada data&lt;/td&gt;&lt;/tr&gt;`}&lt;/tbody&gt;
+        &lt;tfoot&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Total&lt;/td&gt;${sel(items.length, totalPoin)}&lt;/tr&gt;&lt;/tfoot&gt;
       &lt;/table&gt;&lt;/div&gt;&lt;/div&gt;`;
   });
-  if (!sel.length) h += &#x27;&lt;p class=&quot;tri-none&quot;&gt;Pilih minimal satu bulan.&lt;/p&gt;&#x27;;
   $(elId).innerHTML = h + &#x27;&lt;/div&gt;&#x27;;
 }
 [&#x27;triLeasing&#x27;, &#x27;triAsuransi&#x27;, &#x27;triSupervisor&#x27;, &#x27;triSales&#x27;].forEach(id =&gt; {
   const box = $(id);
   box.addEventListener(&#x27;change&#x27;, e =&gt; {
-    const s = e.target.closest(&#x27;select[data-e]&#x27;);
-    if (!s) return;
-    triState[id] = { n: +s.value, off: new Set() };
+    const k = e.target.dataset.p;
+    if (!k) return;
+    const st = triState[id], lama = st.mode;
+    st.dipilih = true;
+    if (k === &#x27;mode&#x27;) st.mode = e.target.value; else st[k] = +e.target.value;
+    // Laporan Tahunan / Point dimulai dari setahun penuh (masih bisa dipersempit); Laporan Bulanan dari 3 bulan terakhir
+    if (k === &#x27;mode&#x27; &amp;&amp; lama === &#x27;bulan&#x27;) { st.a = 0; st.b = 11; }
+    else if (k === &#x27;mode&#x27; &amp;&amp; st.mode === &#x27;bulan&#x27;) { st.b = Math.min(st.b, triAkhir(st.y)); st.a = Math.max(0, st.b - 2); }
+    if (k === &#x27;a&#x27; &amp;&amp; st.b &lt; st.a) st.b = st.a;
+    if (k === &#x27;b&#x27; &amp;&amp; st.a &gt; st.b) st.a = st.b;
     renderTri(id, ...triDefs[id]);
-  });
-  box.addEventListener(&#x27;click&#x27;, e =&gt; {
-    const b = e.target.closest(&#x27;.tri-chip&#x27;);
-    if (!b) return;
-    const st = triState[id], m = b.dataset.m;
-    if (m === &#x27;*&#x27;) st.off = new Set(); else if (st.off.has(m)) st.off.delete(m); else st.off.add(m);
-    renderTri(id, ...triDefs[id]);
+    const s = box.querySelector(`[data-p=&quot;${k}&quot;]`); if (s) s.focus();
   });
 });
 
@@ -2109,8 +2201,10 @@ async function syncNow(isManual) {
     setSync(rows.length ? &#x27;stale&#x27; : &#x27;error&#x27;, syncErrorMessage(err));
   }
   try {
+    await PT.muat(&#x27;hr.header-divider&#x27;, parseCSVFull);
     const sl = parseSalesCsv(await fetchCsv(SALES_CSV_URL));
-    if (sl.length) applySales(sl);
+    if (sl.length) applySales(sl); else renderSalesAll();
+    PT.periksa(&#x27;hr.header-divider&#x27;, SALES.filter(r =&gt; r.divisi === TARGET_DIVISI &amp;&amp; +r.tanggal.slice(0, 4) &gt;= new Date().getFullYear() - 1).map(r =&gt; ({ type: r.namabrg, tanggal: r.tanggal })));
   } catch (err) { console.error(&#x27;sales sync&#x27;, err); }
   setRefreshBtnSpinning(false);
   syncBusy = false;
